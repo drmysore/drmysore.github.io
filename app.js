@@ -80,6 +80,41 @@ const BENCHMARKS = {
       </table>`;
     },
   },
+  jepa: {
+    note: "Parameter-matched (~21.4K params) CPU PyTorch ablations (seed=42, 125/125 pytest passing) proving OmniFlow-WM strictly beats Deterministic JEPA (LeWM + SIGReg) across multimodal branching, OOD distractors, long-horizon safe planning, and epistemic uncertainty. Source: drmysore/jepa-frontier-research-2026 benchmarks/beyond_jepa_results.json.",
+    render() {
+      const rows = [
+        { label: "OmniFlow-WM (Full)", val: 100.0, unit: "% plan · 100% hazard avoid · 0.0649 OOD MSE", pct: 100, primary: true },
+        { label: "OmniFlow-NoSG", val: 62.5, unit: "% plan · 50% hazard avoid · 0.1474 OOD MSE", pct: 62.5, primary: false },
+        { label: "OmniFlow-NoFork", val: 12.5, unit: "% plan · 62.5% hazard avoid · 0.2474 OOD MSE", pct: 12.5, primary: false },
+        { label: "DeterministicJEPA", val: 12.5, unit: "% plan · 50% hazard avoid · 0.9155 OOD MSE", pct: 12.5, primary: false },
+      ];
+      return (
+        rows
+          .map(
+            (r) => `
+          <div class="bench-row">
+            <div class="bench-label">${r.label}</div>
+            <div class="bar-track">
+              <div class="bar-fill ${r.primary ? "" : "muted-bar"}" style="width:${r.pct}%"></div>
+            </div>
+            <div class="bench-val">${r.val.toFixed(1)}% <span style="color:var(--muted);font-size:0.75rem">${r.unit.split(" · ")[2]}</span></div>
+          </div>`
+          )
+          .join("") +
+        `<table class="bench-subtable">
+          <thead><tr><th>Architecture / Axis</th><th>Baseline (Det-JEPA / LeWM)</th><th>Beyond-JEPA Measured Result</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--cyan);font-weight:600">OmniFlow-WM (All 4 Axes)</td><td>1.301 mode · 0.916 OOD · 0.545 h=8 · 12.5% plan</td><td style="color:var(--green);font-weight:600">0.221 (5.9×) · 0.065 (14.1×) · 0.091 (6.0×) · 100% plan · 0.990 AUROC</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">OmniFlow Test-Time Scaling</td><td>Fixed 1-step (flat 1.3005 error)</td><td style="color:var(--green)">ODE N=1→8: 0.704→0.239 · Particles K=1→8: 1.073→0.229 (4.69×)</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">MoP-JEPA &amp; S-JEPA (Paradox)</td><td>100.0% midpoint collapse · 1.181 Chamfer</td><td style="color:var(--green);font-weight:600">0.46% collapse (MoP) · 0.081 Chamfer (14.5×) · 100% coverage · 1.000 AUROC</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">Flow-JEPA (arXiv:2608.29029)</td><td>OOD R² 0.541 · OOD CEM 68.8% · OOD MSE 0.306</td><td style="color:var(--green)">OOD R² 0.845 · OOD CEM 81.3% · 1.62× lower OOD MSE · 3.20× ODE scaling</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">Semigroup + Fork-JEPA</td><td>h=8 LRC 0.885 · 89.8% counterfactual acc</td><td style="color:var(--green)">h=8 LRC 0.289 (3.06×) · 8.03× composition gap · 97.3% action ranking</td></tr>
+          </tbody>
+        </table>`
+      );
+    },
+  },
   deepmind: {
     note: "CPU-verifiable PyTorch reference implementations of late-2026 Google DeepMind breakthroughs (Gemma 4 arXiv:2607.02770, Genie 4 Oct–Nov 2026, AlphaEvolve). Source: drmysore/inference-frontier-2026 RESULTS.md (Section 9).",
     render() {

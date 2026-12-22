@@ -202,22 +202,25 @@
 
         <article class="card project-card" data-category="research">
           <div class="card-top">
-            <span class="tag tag-amber">World Models · JEPA</span>
-            <span class="tag">PyTorch Benchmarks</span>
+            <span class="tag tag-amber">Beyond-JEPA · World Models</span>
+            <span class="tag tag-green">125 / 125 Pytest</span>
           </div>
-          <h3><a href="https://github.com/drmysore/jepa-frontier-research-2026" target="_blank" rel="noopener noreferrer">JEPA Frontier Suite ↗</a></h3>
+          <h3><a href="https://github.com/drmysore/jepa-frontier-research-2026" target="_blank" rel="noopener noreferrer">Beyond-JEPA &amp; OmniFlow-WM Suite ↗</a></h3>
           <p>
-            Series of reproducible PyTorch implementations and CPU benchmarks spanning LeWorldModel
-            (SIGReg), 3-level hierarchical H-JEPA, counterfactual residual-reuse JEPA, and
-            Augmented Lagrangian multiple-shooting latent planners.
+            Reproducible PyTorch implementations covering Waves 1–4 JEPA (LeWM/SIGReg, H-JEPA, LAPA,
+            Counterfactual &amp; Multiple-Shooting JEPA, <strong>Flow-JEPA</strong>, <strong>S-JEPA</strong>,
+            <strong>MoP-JEPA</strong>, <strong>Semigroup-JEPA</strong>, <strong>Fork-JEPA</strong>,
+            <strong>Causal-JEPA</strong>) plus our original unified <strong><code>OmniFlow-WM</code></strong>
+            defeating deterministic JEPA across all 4 failure axes at matched parameter budgets.
           </p>
           <ul class="metrics-inline">
-            <li><code>jepa-planner-benchmark</code></li>
-            <li><code>hjepa-hierarchical-planner</code></li>
-            <li><code>counterfactual-jepa-whatif</code></li>
+            <li><strong>14.1×</strong> lower OOD MSE</li>
+            <li><strong>100% vs 12.5%</strong> safe planning</li>
+            <li><strong>0.46% vs 100%</strong> midpoint collapse</li>
           </ul>
           <div class="card-footer">
-            <a href="https://github.com/drmysore/ami-world-models-hub" target="_blank" rel="noopener noreferrer">Portfolio Hub →</a>
+            <a href="https://github.com/drmysore/jepa-frontier-research-2026/pull/1" target="_blank" rel="noopener noreferrer">PR #1 (Beyond-JEPA) →</a>
+            <a href="https://github.com/drmysore/ami-world-models-hub/pull/1" target="_blank" rel="noopener noreferrer">AMI Hub PR #1 →</a>
             <a href="https://github.com/drmysore/jepa-frontier-research-2026" target="_blank" rel="noopener noreferrer">Source →</a>
           </div>
         </article>
@@ -235,6 +238,7 @@
           <button class="bench-btn active" data-bench="gateway" type="button">Go P/D Gateway</button>
           <button class="bench-btn" data-bench="fleet" type="button">GPU Fleet &amp; Mooncake</button>
           <button class="bench-btn" data-bench="engine" type="button">Engine &amp; Fusion</button>
+          <button class="bench-btn" data-bench="jepa" type="button">Beyond-JEPA &amp; OmniFlow-WM</button>
           <button class="bench-btn" data-bench="deepmind" type="button">DeepMind Frontier</button>
           <button class="bench-btn" data-bench="parity" type="button">Cross-Stack Parity</button>
         </div>
@@ -267,13 +271,13 @@
         </div>
 
         <div class="card stack-card">
-          <h3>Edge, Silicon &amp; DeepMind Frontier</h3>
-          <p class="stack-desc">Frontier architectures &amp; MoE execution across Blackwell, MI350X, TPUs, and edge devices.</p>
+          <h3>Edge, Silicon &amp; Frontier World Models</h3>
+          <p class="stack-desc">DeepMind 2026, Beyond-JEPA world models, and MoE execution across Blackwell, MI350X, TPUs, and edge.</p>
           <div class="pill-wrap">
+            <span>OmniFlow-WM (Beyond-JEPA)</span><span>Flow-JEPA / S-JEPA / MoP-JEPA</span><span>Semigroup &amp; Fork-JEPA</span>
             <span>Gemma 4 PLE / Shared KV</span><span>Genie 4 World Models</span><span>AlphaEvolve</span>
             <span>NVFP4 / MXFP4 / FP8</span><span>GPU/RAM/NVMe MoE Tiering</span><span>llama.cpp</span>
             <span>Blackwell GB200 / MI350X</span><span>TPU v6e / Trainium NKI</span><span>Apple Silicon / MLX</span>
-            <span>Portable C99 / Zig</span>
           </div>
         </div>
 
@@ -303,6 +307,11 @@
         <div class="card oss-card">
           <h3>Notable Pull Requests &amp; Upstream Dossier</h3>
           <ul class="oss-list">
+            <li>
+              <a href="https://github.com/drmysore/jepa-frontier-research-2026/pull/1" target="_blank" rel="noopener noreferrer">drmysore/jepa-frontier-research-2026 #1</a>
+              <span class="tag tag-cyan">Open</span>
+              <p>125 passing CPU tests: Wave 4 Beyond-JEPA (Flow-JEPA, S-JEPA, MoP-JEPA, Semigroup-JEPA, Fork-JEPA, Causal-JEPA) &amp; original unified <code>OmniFlow-WM</code> (14.1× lower OOD MSE, 100% vs 12.5% safe planning, 0.46% vs 100% midpoint collapse). Companion update in <a href="https://github.com/drmysore/ami-world-models-hub/pull/1" target="_blank" rel="noopener noreferrer">ami-world-models-hub #1</a>.</p>
+            </li>
             <li>
               <a href="https://github.com/drmysore/inference-frontier-2026/pull/1" target="_blank" rel="noopener noreferrer">drmysore/inference-frontier-2026 #1</a>
               <span class="tag tag-cyan">Open</span>
