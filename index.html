@@ -38,11 +38,13 @@
       </div>
       <h1>GPU, AI Inference &amp;<br /><span class="accent">Edge Systems Architect</span></h1>
       <p class="hero-sub">
-        I design and benchmark low-latency serving infrastructure—from disaggregated prefill/decode
-        routing, tiered KV-cache offloading, and 4-bit quantization kernels down to heterogeneous
-        edge runtimes in <strong>Go</strong>, <strong>Rust</strong>, <strong>C++</strong>, and <strong>Python</strong>.
-        Background spans GPU performance architecture, algorithmic trading/HFT latency engineering,
-        and RL/GenAI systems.
+        I design and benchmark low-latency serving infrastructure—from heterogeneous GPU fleets
+        (<strong>GB200</strong>, <strong>MI350X</strong>, <strong>H100</strong>, <strong>TPU v6e</strong>),
+        <strong>vLLM/SGLang</strong>, <strong>NVIDIA Dynamo</strong> / <strong>llm-d</strong>,
+        <strong>Mooncake</strong> KV-cache-aware routing, Triton kernel fusion, and
+        <strong>Google DeepMind</strong> frontier architectures (<strong>Gemma 4</strong>,
+        <strong>Genie 4</strong>, <strong>AlphaEvolve</strong>) down to edge runtimes in
+        <strong>Go</strong>, <strong>Rust</strong>, <strong>C++</strong>, and <strong>Python</strong>.
       </p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">Explore Flagship Systems</a>
@@ -56,16 +58,16 @@
           <div class="stat-label">Go KV-aware P/D gateway (+21.7% vs RR)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-val">86.3%</div>
-          <div class="stat-label">Multi-turn prefix cache hit ratio</div>
+          <div class="stat-val">88.7%</div>
+          <div class="stat-label">Cluster KV + Mooncake hit (10.0× TTFT p50)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-val">8.0×</div>
-          <div class="stat-label">MLA latent KV compression (87.5% saved)</div>
+          <div class="stat-val">39 <span class="unit">/ 31</span></div>
+          <div class="stat-label">Verified upstream PR branches across 31 repos</div>
         </div>
         <div class="stat-card">
-          <div class="stat-val">74</div>
-          <div class="stat-label">Public GitHub repositories &amp; forks</div>
+          <div class="stat-val">73 <span class="unit">tests</span></div>
+          <div class="stat-label">Passing CPU inference, fusion &amp; DeepMind suite</div>
         </div>
       </div>
     </section>
@@ -112,24 +114,26 @@
 
         <article class="card project-card" data-category="inference">
           <div class="card-top">
-            <span class="tag tag-cyan">PyTorch · Quantization</span>
-            <span class="tag tag-green">66 Tests Passing</span>
+            <span class="tag tag-cyan">PyTorch · Triton · Fleet</span>
+            <span class="tag tag-green">73 Tests Passing</span>
           </div>
           <h3><a href="https://github.com/drmysore/inference-frontier-2026" target="_blank" rel="noopener noreferrer">inference-frontier-2026 ↗</a></h3>
           <p>
-            CPU-verifiable reference implementations and reproducible benchmarks for late-2026 LLM
-            inference techniques: NVFP4/MXFP4/MixFP4 quantization, DFlash block-diffusion speculative
-            decoding, 3-tier GPU → RAM → NVMe MoE offloading, MLA latent KV compression, H2O-style
-            eviction, disaggregated P/D radix scheduling, and a Top-30 ecosystem dossier. Open PR #1
-            adds paged block tables, trace replay, and a Triton E2M1 kernel path.
+            CPU-verifiable reference implementations and benchmarks covering late-2026 inference
+            and DeepMind research: NVFP4/MixFP4 packed E2M1 + Triton kernels, Kernel Fusion
+            (RMSNorm+Residual+FP8, SwiGLU, Flash Online-Softmax, MoE Dispatch), Heterogeneous GPU
+            Fleet &amp; <code>vLLM AFD</code>, Mooncake KV-Aware Router &amp; Elastic EP, DFlash2,
+            MLA-FP8, Gemma 4 PLE + Shared KV, Genie 4 World Model, AlphaEvolve router search,
+            and a 39-branch Top-30 upstream dossier.
           </p>
           <ul class="metrics-inline">
-            <li><strong>+5.39 dB</strong> NVFP4 vs MXFP4 SQNR</li>
-            <li><strong>3.90×</strong> DFlash vs 2.90× EAGLE</li>
-            <li><strong>0.9996</strong> sink_h2o needle cosine</li>
+            <li><strong>+26.4%</strong> vLLM AFD tok/s/die</li>
+            <li><strong>17.0×</strong> Flash HBM cut</li>
+            <li><strong>3.59×</strong> Mooncake EP tail speedup</li>
           </ul>
           <div class="card-footer">
-            <a href="https://github.com/drmysore/inference-frontier-2026/pull/1" target="_blank" rel="noopener noreferrer">PR #1 (Proposals 1–5) →</a>
+            <a href="https://github.com/drmysore/inference-frontier-2026/pull/1" target="_blank" rel="noopener noreferrer">PR #1 (Full Suite) →</a>
+            <a href="https://github.com/drmysore/inference-frontier-2026/blob/feat/complete-proposals-1-to-5/docs/UPSTREAM_PRS.md" target="_blank" rel="noopener noreferrer">39 Upstream PRs →</a>
             <a href="https://github.com/drmysore/inference-frontier-2026" target="_blank" rel="noopener noreferrer">Source →</a>
           </div>
         </article>
@@ -229,7 +233,9 @@
         </div>
         <div class="filter-tabs" role="tablist" aria-label="Benchmark view">
           <button class="bench-btn active" data-bench="gateway" type="button">Go P/D Gateway</button>
-          <button class="bench-btn" data-bench="engine" type="button">Engine Internals</button>
+          <button class="bench-btn" data-bench="fleet" type="button">GPU Fleet &amp; Mooncake</button>
+          <button class="bench-btn" data-bench="engine" type="button">Engine &amp; Fusion</button>
+          <button class="bench-btn" data-bench="deepmind" type="button">DeepMind Frontier</button>
           <button class="bench-btn" data-bench="parity" type="button">Cross-Stack Parity</button>
         </div>
       </div>
@@ -251,22 +257,23 @@
 
       <div class="stack-grid">
         <div class="card stack-card">
-          <h3>Datacenter LLM Serving</h3>
-          <p class="stack-desc">High-throughput serving, disaggregated prefill/decode, and KV-cache routing.</p>
+          <h3>Datacenter LLM Serving &amp; GPU Fleets</h3>
+          <p class="stack-desc">Heterogeneous fleets, disaggregated P/D &amp; AFD, and KV-cache-aware routing.</p>
           <div class="pill-wrap">
-            <span>vLLM</span><span>SGLang</span><span>NVIDIA Dynamo</span><span>llm-d</span>
-            <span>Mooncake Store</span><span>LMCache</span><span>NIXL</span><span>FlashInfer</span>
-            <span>FlashMLA</span><span>Triton</span><span>DFlash</span><span>SpecForge</span>
+            <span>vLLM &amp; vLLM AFD</span><span>SGLang</span><span>NVIDIA Dynamo 1.0</span><span>llm-d 1.0</span>
+            <span>Mooncake Store &amp; EP</span><span>LMCache</span><span>NIXL</span><span>FlashInfer</span>
+            <span>FlashMLA</span><span>Triton Kernel Fusion</span><span>DFlash / DFlash2</span><span>SpecForge</span>
           </div>
         </div>
 
         <div class="card stack-card">
-          <h3>Edge &amp; Heterogeneous Compute</h3>
-          <p class="stack-desc">Running frontier &amp; MoE models across consumer GPUs, CPUs, NVMe, and custom silicon.</p>
+          <h3>Edge, Silicon &amp; DeepMind Frontier</h3>
+          <p class="stack-desc">Frontier architectures &amp; MoE execution across Blackwell, MI350X, TPUs, and edge devices.</p>
           <div class="pill-wrap">
-            <span>llama.cpp</span><span>GPU/RAM/NVMe MoE Tiering</span><span>NVFP4 / MXFP4 / FP8</span>
-            <span>Tenstorrent BFP8</span><span>AWS Trainium / NKI</span><span>Apple Silicon / MLX</span>
-            <span>Portable C99 / Zig</span><span>Blackwell / GB200 / MI355X</span><span>Embedded Firmware</span>
+            <span>Gemma 4 PLE / Shared KV</span><span>Genie 4 World Models</span><span>AlphaEvolve</span>
+            <span>NVFP4 / MXFP4 / FP8</span><span>GPU/RAM/NVMe MoE Tiering</span><span>llama.cpp</span>
+            <span>Blackwell GB200 / MI350X</span><span>TPU v6e / Trainium NKI</span><span>Apple Silicon / MLX</span>
+            <span>Portable C99 / Zig</span>
           </div>
         </div>
 
@@ -288,18 +295,23 @@
       <div class="section-head">
         <div>
           <span class="kicker">04 // Open Source &amp; Tracked Ecosystem</span>
-          <h2>Pull Requests &amp; Active Inference Forks</h2>
+          <h2>Pull Requests &amp; 39 Verified Branches Across 31 Repos</h2>
         </div>
       </div>
 
       <div class="oss-grid">
         <div class="card oss-card">
-          <h3>Notable Pull Requests</h3>
+          <h3>Notable Pull Requests &amp; Upstream Dossier</h3>
           <ul class="oss-list">
             <li>
               <a href="https://github.com/drmysore/inference-frontier-2026/pull/1" target="_blank" rel="noopener noreferrer">drmysore/inference-frontier-2026 #1</a>
               <span class="tag tag-cyan">Open</span>
-              <p>Engineering Proposals 1–5: paged KV block-table integration, trace replay loader, Triton E2M1 kernel, and MI/GB200 benchmark harness.</p>
+              <p>73 passing CPU tests: Proposals 1–5, Triton kernel fusion, Heterogeneous GPU Fleet &amp; vLLM AFD, Mooncake KV-aware router &amp; Elastic EP, DeepMind 2026 (Gemma 4, Genie 4, AlphaEvolve), and MI/GB200 GPU harness.</p>
+            </li>
+            <li>
+              <a href="https://github.com/drmysore/inference-frontier-2026/blob/feat/complete-proposals-1-to-5/docs/UPSTREAM_PRS.md" target="_blank" rel="noopener noreferrer">Top-30 + Triton Upstream Contributions (39 Branches)</a>
+              <span class="tag tag-green">39/39 Verified</span>
+              <p>DCO-signed, CPU-verified bugfixes and tests pushed across all 30 Top-30 AI inference repos + Triton (incl. vLLM, SGLang, Dynamo, llm-d, Mooncake, LMCache, NIXL, FlashInfer, FlashMLA, llama.cpp, Strata, colibri, Infire, DeepInfer, TensorFold, basalt, splash).</p>
             </li>
             <li>
               <a href="https://github.com/nebius/nebius-solutions-library/pull/807" target="_blank" rel="noopener noreferrer">nebius/nebius-solutions-library #807</a>
@@ -315,27 +327,40 @@
         </div>
 
         <div class="card oss-card">
-          <h3>Tracked Inference &amp; Edge Repositories</h3>
-          <p class="stack-desc">Active forks maintained on GitHub for study, benchmarking, and prototyping:</p>
+          <h3>31 Active Inference &amp; Edge Contribution Forks</h3>
+          <p class="stack-desc">All 30 Top-30 late-2026 inference repositories + Triton, each with verified fix branches on GitHub:</p>
           <div class="repo-pills">
             <a href="https://github.com/drmysore/vllm" target="_blank" rel="noopener noreferrer">vllm</a>
             <a href="https://github.com/drmysore/sglang" target="_blank" rel="noopener noreferrer">sglang</a>
             <a href="https://github.com/drmysore/dynamo" target="_blank" rel="noopener noreferrer">dynamo</a>
+            <a href="https://github.com/drmysore/triton" target="_blank" rel="noopener noreferrer">triton</a>
             <a href="https://github.com/drmysore/llm-d" target="_blank" rel="noopener noreferrer">llm-d</a>
             <a href="https://github.com/drmysore/Mooncake" target="_blank" rel="noopener noreferrer">Mooncake</a>
             <a href="https://github.com/drmysore/LMCache" target="_blank" rel="noopener noreferrer">LMCache</a>
             <a href="https://github.com/drmysore/nixl" target="_blank" rel="noopener noreferrer">nixl</a>
-            <a href="https://github.com/drmysore/triton" target="_blank" rel="noopener noreferrer">triton</a>
             <a href="https://github.com/drmysore/flashinfer" target="_blank" rel="noopener noreferrer">flashinfer</a>
             <a href="https://github.com/drmysore/FlashMLA" target="_blank" rel="noopener noreferrer">FlashMLA</a>
             <a href="https://github.com/drmysore/dflash" target="_blank" rel="noopener noreferrer">dflash</a>
             <a href="https://github.com/drmysore/SpecForge" target="_blank" rel="noopener noreferrer">SpecForge</a>
             <a href="https://github.com/drmysore/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp</a>
-            <a href="https://github.com/drmysore/colibri" target="_blank" rel="noopener noreferrer">colibri</a>
             <a href="https://github.com/drmysore/Strata" target="_blank" rel="noopener noreferrer">Strata</a>
+            <a href="https://github.com/drmysore/colibri" target="_blank" rel="noopener noreferrer">colibri</a>
+            <a href="https://github.com/drmysore/DeepInfer" target="_blank" rel="noopener noreferrer">DeepInfer</a>
+            <a href="https://github.com/drmysore/omlx" target="_blank" rel="noopener noreferrer">omlx</a>
+            <a href="https://github.com/drmysore/ds4" target="_blank" rel="noopener noreferrer">ds4</a>
+            <a href="https://github.com/drmysore/magnitude" target="_blank" rel="noopener noreferrer">magnitude</a>
+            <a href="https://github.com/drmysore/FreeToken" target="_blank" rel="noopener noreferrer">FreeToken</a>
             <a href="https://github.com/drmysore/kimi-k3-in-c" target="_blank" rel="noopener noreferrer">kimi-k3-in-c</a>
-            <a href="https://github.com/drmysore/covex-neuron" target="_blank" rel="noopener noreferrer">covex-neuron</a>
             <a href="https://github.com/drmysore/basalt" target="_blank" rel="noopener noreferrer">basalt</a>
+            <a href="https://github.com/drmysore/turbo-fieldfare" target="_blank" rel="noopener noreferrer">turbo-fieldfare</a>
+            <a href="https://github.com/drmysore/laya-mlx" target="_blank" rel="noopener noreferrer">laya-mlx</a>
+            <a href="https://github.com/drmysore/FreeVideo" target="_blank" rel="noopener noreferrer">FreeVideo</a>
+            <a href="https://github.com/drmysore/audio.cpp" target="_blank" rel="noopener noreferrer">audio.cpp</a>
+            <a href="https://github.com/drmysore/splash" target="_blank" rel="noopener noreferrer">splash</a>
+            <a href="https://github.com/drmysore/covex-neuron" target="_blank" rel="noopener noreferrer">covex-neuron</a>
+            <a href="https://github.com/drmysore/tokenspeed" target="_blank" rel="noopener noreferrer">tokenspeed</a>
+            <a href="https://github.com/drmysore/TensorFold" target="_blank" rel="noopener noreferrer">TensorFold</a>
+            <a href="https://github.com/drmysore/infire" target="_blank" rel="noopener noreferrer">infire</a>
           </div>
         </div>
       </div>

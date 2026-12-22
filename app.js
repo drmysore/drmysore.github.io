@@ -29,18 +29,66 @@ const BENCHMARKS = {
         </table>`;
     },
   },
+  fleet: {
+    note: "Heterogeneous 8-node fleet (2× GB200 NVL72 + 2× MI350X + 2× H100 + 2× TPU v6e) with 2 XID faults, vLLM AFD (10A:6F, 32K MoE), 6-worker vLLM+SGLang Mooncake KV router, and Mooncake Elastic EP. Source: drmysore/inference-frontier-2026 RESULTS.md (Sections 7–8).",
+    render() {
+      const rows = [
+        { label: "dynamo_llmd_mooncake", val: 88.7, unit: "% hit · 5.33 ms p50", pct: 100, primary: true },
+        { label: "pure_kv_affinity", val: 43.9, unit: "% hit · 244 ms p50", pct: 49.5, primary: false },
+        { label: "least_queue", val: 41.1, unit: "% hit · 48.0 ms p50", pct: 46.3, primary: false },
+        { label: "round_robin", val: 31.6, unit: "% hit · 53.3 ms p50", pct: 35.6, primary: false },
+      ];
+      return (
+        rows
+          .map(
+            (r) => `
+          <div class="bench-row">
+            <div class="bench-label">${r.label}</div>
+            <div class="bar-track">
+              <div class="bar-fill ${r.primary ? "" : "muted-bar"}" style="width:${r.pct}%"></div>
+            </div>
+            <div class="bench-val">${r.val}% <span style="color:var(--muted);font-size:0.75rem">${r.unit.split(" · ")[1]}</span></div>
+          </div>`
+          )
+          .join("") +
+        `<table class="bench-subtable">
+          <thead><tr><th>Orchestration / Engine</th><th>Workload</th><th>Measured Result</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--cyan);font-weight:600">Dynamo / llm-d Elastic Fleet</td><td>4 shifting windows + 2 XID faults</td><td style="color:var(--green);font-weight:600">100% TTFT &amp; TPOT SLO · 0 dropped (vs 37 static)</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">vLLM AFD (10 Attn : 6 FFN)</td><td>32K context MoE decode</td><td style="color:var(--green);font-weight:600">1,550 vs 1,226 tok/s/die (+26.4%)</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">Mooncake KV-Aware Router</td><td>6 mixed vLLM + SGLang workers</td><td style="color:var(--green)">88.7% hit (81.3% HBM + 7.5% remote) · 10.0× TTFT p50</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">Mooncake Elastic EP</td><td>8 ranks, 128 experts, Zipf α=1.35</td><td style="color:var(--green)">Imbalance 6.51× → 1.43× · p99 8.27 → 2.30 ms (3.59×)</td></tr>
+          </tbody>
+        </table>`
+      );
+    },
+  },
   engine: {
-    note: "CPU-verifiable PyTorch reference benchmarks (Python 3.12, PyTorch CPU, 66 passing unit tests). Source: drmysore/inference-frontier-2026 RESULTS.md.",
+    note: "CPU-verifiable PyTorch & Triton kernel-fusion benchmarks (Python 3.12, PyTorch CPU, 73 passing unit tests). Source: drmysore/inference-frontier-2026 RESULTS.md (Sections 1–6).",
     render() {
       return `<table class="bench-subtable">
         <thead><tr><th>Module</th><th>Technique</th><th>Measured Result</th></tr></thead>
         <tbody>
-          <tr><td>nvfp4.py</td><td>NVFP4 vs MXFP4 vs MixFP4</td><td style="color:var(--green)">+5.39 dB SQNR on outliers (21.09 vs 15.70 dB)</td></tr>
-          <tr><td>dflash_spec.py</td><td>DFlash block-diffusion specdec</td><td style="color:var(--green)">3.90× vs 2.90× serial EAGLE (TV = 0.00525)</td></tr>
+          <tr><td>nvfp4.py / triton_nvfp4.py</td><td>NVFP4 vs MXFP4 + packed E2M1 GEMV</td><td style="color:var(--green)">+5.39 dB SQNR · 0.00e+00 rel L2 · 4.5001 bpe</td></tr>
+          <tr><td>fused_ops.py</td><td>Tiled Online-Softmax Attn (Flash)</td><td style="color:var(--green)">17.00× HBM cut (2281.7 → 134.2 MB · 3.58e-07 diff)</td></tr>
+          <tr><td>fused_ops.py</td><td>Fused SwiGLU &amp; Add+RMSNorm+FP8</td><td style="color:var(--green)">2.73× SwiGLU · 1.86× Add+RMSNorm+FP8 · 2.00× MoE</td></tr>
+          <tr><td>dflash_spec.py</td><td>DFlash &amp; DFlash2 Online Alignment</td><td style="color:var(--green)">3.90× vs 2.90× EAGLE · +1.16× under 3-domain drift</td></tr>
           <tr><td>moe_tiering.py</td><td>3-tier GPU → RAM → NVMe MoE</td><td>139.7 tok/s Zipf LFU vs 38.1 tok/s LRU (3.66×)</td></tr>
-          <tr><td>pd_scheduler.py</td><td>Disaggregated P/D + radix cache</td><td>Hit rate 47.6% → 84.4%; TTFT p50 5.4× faster</td></tr>
-          <tr><td>mla_kv.py</td><td>Multi-head Latent Attention KV</td><td style="color:var(--green)">8.0× compression (87.5% saved, 1.64e-07 diff)</td></tr>
+          <tr><td>mla_kv.py / paged_kv.py</td><td>MLA-FP8 (128K) &amp; Paged Block Table</td><td style="color:var(--green)">128K KV 671.1 → 167.8 MB · RDMA 13.57 → 3.51 ms</td></tr>
           <tr><td>kv_eviction.py</td><td>sink_h2o vs FIFO / sink_recent</td><td>0.9996 cosine sim vs 0.1759 (FIFO)</td></tr>
+        </tbody>
+      </table>`;
+    },
+  },
+  deepmind: {
+    note: "CPU-verifiable PyTorch reference implementations of late-2026 Google DeepMind breakthroughs (Gemma 4 arXiv:2607.02770, Genie 4 Oct–Nov 2026, AlphaEvolve). Source: drmysore/inference-frontier-2026 RESULTS.md (Section 9).",
+    render() {
+      return `<table class="bench-subtable">
+        <thead><tr><th>DeepMind System</th><th>Implemented Architecture / Loop</th><th>Measured Result</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--cyan);font-weight:600">Gemma 4 (arXiv:2607.02770)</td><td>Per-Layer Embeddings (PLE) + Type-Safe Shared KV</td><td style="color:var(--green);font-weight:600">41.7% KV saved (50.3 → 29.4 MB @ 32K, sliding/global safe)</td></tr>
+          <tr><td style="color:var(--cyan);font-weight:600">Genie 4 World Model</td><td>Action + Live Prompt-Steered Latent Dynamics</td><td style="color:var(--green);font-weight:600">5.30× drift reduction (MSE 0.1882 → 0.0355) · 23 → 48 steps</td></tr>
+          <tr><td style="color:var(--cyan);font-weight:600">AlphaEvolve Policy Search</td><td>Closed-Loop Evolutionary KV-Router Evaluator</td><td style="color:var(--green)">6 gens / 31 evals → 48.00 ms TTFT p99 on 6-worker cluster</td></tr>
         </tbody>
       </table>`;
     },
