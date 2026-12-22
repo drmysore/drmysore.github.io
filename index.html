@@ -115,21 +115,21 @@
         <article class="card project-card" data-category="inference">
           <div class="card-top">
             <span class="tag tag-cyan">PyTorch · Triton · Fleet</span>
-            <span class="tag tag-green">73 Tests Passing</span>
+            <span class="tag tag-green">114 Tests Passing</span>
           </div>
           <h3><a href="https://github.com/drmysore/inference-frontier-2026" target="_blank" rel="noopener noreferrer">inference-frontier-2026 ↗</a></h3>
           <p>
-            CPU-verifiable reference implementations and benchmarks covering late-2026 inference
-            and DeepMind research: NVFP4/MixFP4 packed E2M1 + Triton kernels, Kernel Fusion
-            (RMSNorm+Residual+FP8, SwiGLU, Flash Online-Softmax, MoE Dispatch), Heterogeneous GPU
-            Fleet &amp; <code>vLLM AFD</code>, Mooncake KV-Aware Router &amp; Elastic EP, DFlash2,
-            MLA-FP8, Gemma 4 PLE + Shared KV, Genie 4 World Model, AlphaEvolve router search,
-            and a 39-branch Top-30 upstream dossier.
+            CPU-verifiable reference implementations and benchmarks covering late-2026 (through Dec 22)
+            inference &amp; DeepMind research: <strong>Spec-MK</strong> persistent MegaKernel,
+            <strong>SealKV / DEFECT / KV-Cheese</strong>, <strong>Adaptive 2/3/4-Bit MoE</strong>,
+            <strong>ARCA / TrieDecision / Ville e-Process</strong>, NVFP4/Triton Kernel Fusion,
+            Heterogeneous GPU Fleet &amp; <code>vLLM AFD</code>, Mooncake KV Router &amp; Elastic EP,
+            Gemma 4 / Genie 4 / AlphaEvolve, and a 39-branch Top-30 upstream dossier.
           </p>
           <ul class="metrics-inline">
-            <li><strong>+26.4%</strong> vLLM AFD tok/s/die</li>
-            <li><strong>17.0×</strong> Flash HBM cut</li>
-            <li><strong>3.59×</strong> Mooncake EP tail speedup</li>
+            <li><strong>1.47× / 1.54×</strong> Spec-MK vs SGLang</li>
+            <li><strong>7.32×</strong> DEFECT KV · <strong>3.27×</strong> ARCA</li>
+            <li><strong>+26.4%</strong> AFD · <strong>17.0×</strong> Flash HBM</li>
           </ul>
           <div class="card-footer">
             <a href="https://github.com/drmysore/inference-frontier-2026/pull/1" target="_blank" rel="noopener noreferrer">PR #1 (Full Suite) →</a>
@@ -203,20 +203,19 @@
         <article class="card project-card" data-category="research">
           <div class="card-top">
             <span class="tag tag-amber">Beyond-JEPA · World Models</span>
-            <span class="tag tag-green">125 / 125 Pytest</span>
+            <span class="tag tag-green">139 / 139 Pytest</span>
           </div>
           <h3><a href="https://github.com/drmysore/jepa-frontier-research-2026" target="_blank" rel="noopener noreferrer">Beyond-JEPA &amp; OmniFlow-WM Suite ↗</a></h3>
           <p>
             Reproducible PyTorch implementations covering Waves 1–4 JEPA (LeWM/SIGReg, H-JEPA, LAPA,
-            Counterfactual &amp; Multiple-Shooting JEPA, <strong>Flow-JEPA</strong>, <strong>S-JEPA</strong>,
-            <strong>MoP-JEPA</strong>, <strong>Semigroup-JEPA</strong>, <strong>Fork-JEPA</strong>,
-            <strong>Causal-JEPA</strong>) plus our original unified <strong><code>OmniFlow-WM</code></strong>
-            defeating deterministic JEPA across all 4 failure axes at matched parameter budgets.
+            <strong>Flow-JEPA</strong>, <strong>S-JEPA / MoP-JEPA</strong>, <strong>Semigroup &amp; Fork-JEPA</strong>),
+            Dec 2026 <strong>CALICO</strong> composition, <strong>MeTAPlan-AdaJEPA</strong> counterfactual TTA &amp;
+            <strong>Escape Push</strong>, plus our unified <strong><code>OmniFlow-WM</code></strong> beating deterministic JEPA across all 4 axes.
           </p>
           <ul class="metrics-inline">
-            <li><strong>14.1×</strong> lower OOD MSE</li>
-            <li><strong>100% vs 12.5%</strong> safe planning</li>
-            <li><strong>0.46% vs 100%</strong> midpoint collapse</li>
+            <li><strong>14.1×</strong> lower OOD MSE · <strong>100%</strong> safe plan</li>
+            <li><strong>-95.0%</strong> CALICO overconfidence</li>
+            <li><strong>-55.4%</strong> MeTAPlan CF TTA MSE</li>
           </ul>
           <div class="card-footer">
             <a href="https://github.com/drmysore/jepa-frontier-research-2026/pull/1" target="_blank" rel="noopener noreferrer">PR #1 (Beyond-JEPA) →</a>
@@ -235,10 +234,11 @@
           <h2>Interactive Benchmark Explorer</h2>
         </div>
         <div class="filter-tabs" role="tablist" aria-label="Benchmark view">
-          <button class="bench-btn active" data-bench="gateway" type="button">Go P/D Gateway</button>
+          <button class="bench-btn active" data-bench="dec2026" type="button">Dec 22, 2026 Frontier</button>
+          <button class="bench-btn" data-bench="jepa" type="button">Beyond-JEPA &amp; OmniFlow-WM</button>
           <button class="bench-btn" data-bench="fleet" type="button">GPU Fleet &amp; Mooncake</button>
           <button class="bench-btn" data-bench="engine" type="button">Engine &amp; Fusion</button>
-          <button class="bench-btn" data-bench="jepa" type="button">Beyond-JEPA &amp; OmniFlow-WM</button>
+          <button class="bench-btn" data-bench="gateway" type="button">Go P/D Gateway</button>
           <button class="bench-btn" data-bench="deepmind" type="button">DeepMind Frontier</button>
           <button class="bench-btn" data-bench="parity" type="button">Cross-Stack Parity</button>
         </div>
@@ -262,11 +262,12 @@
       <div class="stack-grid">
         <div class="card stack-card">
           <h3>Datacenter LLM Serving &amp; GPU Fleets</h3>
-          <p class="stack-desc">Heterogeneous fleets, disaggregated P/D &amp; AFD, and KV-cache-aware routing.</p>
+          <p class="stack-desc">Heterogeneous fleets, disaggregated P/D &amp; AFD, Spec-MK MegaKernels, and KV compression.</p>
           <div class="pill-wrap">
+            <span>Spec-MK MegaKernel</span><span>SealKV / DEFECT / KV-Cheese</span><span>ARCA / TrieDecision</span>
             <span>vLLM &amp; vLLM AFD</span><span>SGLang</span><span>NVIDIA Dynamo 1.0</span><span>llm-d 1.0</span>
-            <span>Mooncake Store &amp; EP</span><span>LMCache</span><span>NIXL</span><span>FlashInfer</span>
-            <span>FlashMLA</span><span>Triton Kernel Fusion</span><span>DFlash / DFlash2</span><span>SpecForge</span>
+            <span>Mooncake Store &amp; EP</span><span>LMCache</span><span>NIXL</span><span>FlashInfer / FlashMLA</span>
+            <span>Triton Kernel Fusion</span><span>DFlash2</span>
           </div>
         </div>
 
@@ -310,12 +311,12 @@
             <li>
               <a href="https://github.com/drmysore/jepa-frontier-research-2026/pull/1" target="_blank" rel="noopener noreferrer">drmysore/jepa-frontier-research-2026 #1</a>
               <span class="tag tag-cyan">Open</span>
-              <p>125 passing CPU tests: Wave 4 Beyond-JEPA (Flow-JEPA, S-JEPA, MoP-JEPA, Semigroup-JEPA, Fork-JEPA, Causal-JEPA) &amp; original unified <code>OmniFlow-WM</code> (14.1× lower OOD MSE, 100% vs 12.5% safe planning, 0.46% vs 100% midpoint collapse). Companion update in <a href="https://github.com/drmysore/ami-world-models-hub/pull/1" target="_blank" rel="noopener noreferrer">ami-world-models-hub #1</a>.</p>
+              <p>139 passing CPU tests: Wave 4 Beyond-JEPA (Flow-JEPA, S-JEPA, MoP-JEPA, Semigroup-JEPA, Fork-JEPA, Causal-JEPA), Dec 2026 CALICO (-95% overconf), MeTAPlan-AdaJEPA (-55.4% CF MSE), Escape Push &amp; unified <code>OmniFlow-WM</code> (14.1× lower OOD MSE, 100% safe planning). Companion update in <a href="https://github.com/drmysore/ami-world-models-hub/pull/1" target="_blank" rel="noopener noreferrer">ami-world-models-hub #1</a>.</p>
             </li>
             <li>
               <a href="https://github.com/drmysore/inference-frontier-2026/pull/1" target="_blank" rel="noopener noreferrer">drmysore/inference-frontier-2026 #1</a>
               <span class="tag tag-cyan">Open</span>
-              <p>73 passing CPU tests: Proposals 1–5, Triton kernel fusion, Heterogeneous GPU Fleet &amp; vLLM AFD, Mooncake KV-aware router &amp; Elastic EP, DeepMind 2026 (Gemma 4, Genie 4, AlphaEvolve), and MI/GB200 GPU harness.</p>
+              <p>114 passing CPU tests: Dec 14–22 Frontier (Spec-MK MegaKernel, Adaptive 2/3/4-Bit MoE, SealKV, DEFECT, KV-Cheese, ARCA, TrieDecision, Ville e-Process), Proposals 1–5, Triton kernel fusion, GPU Fleet &amp; vLLM AFD, Mooncake KV router &amp; Elastic EP, DeepMind 2026 (Gemma 4, Genie 4, AlphaEvolve), and MI/GB200 GPU harness.</p>
             </li>
             <li>
               <a href="https://github.com/drmysore/inference-frontier-2026/blob/feat/complete-proposals-1-to-5/docs/UPSTREAM_PRS.md" target="_blank" rel="noopener noreferrer">Top-30 + Triton Upstream Contributions (39 Branches)</a>
@@ -396,7 +397,7 @@
 
   <footer class="container footer">
     <span>© 2026 drmysore · Built for speed, zero framework bloat.</span>
-    <span>Last updated December 2026 · <a href="https://github.com/drmysore/drmysore.github.io" target="_blank" rel="noopener noreferrer">Site Source</a></span>
+    <span>Last updated December 22, 2026 · <a href="https://github.com/drmysore/drmysore.github.io" target="_blank" rel="noopener noreferrer">Site Source</a></span>
   </footer>
 
   <script src="app.js"></script>

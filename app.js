@@ -80,8 +80,45 @@ const BENCHMARKS = {
       </table>`;
     },
   },
+  dec2026: {
+    note: "Measured CPU PyTorch benchmarks for breaking Dec 14–22, 2026 releases & papers (Spec-MK, Progressive 2/3/4-Bit MoE, SealKV, DEFECT, KV-Cheese, Ville e-Process Stopping, ARCA, TrieDecision, CALICO, MeTAPlan, Escape Push — 55 new tests, 253 total across both repos). Sources: inference-frontier-2026 & jepa-frontier-research-2026.",
+    render() {
+      const rows = [
+        { label: "DEFECT KV (2.13 BPE)", val: 7.32, unit: "× vs BF16 · 5.51× lower logit MSE", pct: 100, primary: true },
+        { label: "SealKV 2-Bit (TCQ)", val: 6.12, unit: "× vs BF16 · 22.94 dB · 100% needle", pct: 83.6, primary: true },
+        { label: "Adaptive MoE (16b)", val: 4.48, unit: "× less I/O · 8.93× lower MSE vs 2b", pct: 61.2, primary: true },
+        { label: "ARCA CoT Control", val: 3.27, unit: "× fewer tokens · 90.0% (+23.3 pp)", pct: 44.7, primary: true },
+        { label: "TrieDecision (3-Lvl)", val: 3.21, unit: "× FLOP speedup · 0.0 leakage", pct: 43.9, primary: false },
+      ];
+      return (
+        rows
+          .map(
+            (r) => `
+          <div class="bench-row">
+            <div class="bench-label">${r.label}</div>
+            <div class="bar-track">
+              <div class="bar-fill ${r.primary ? "" : "muted-bar"}" style="width:${r.pct}%"></div>
+            </div>
+            <div class="bench-val">${r.val.toFixed(2)}× <span style="color:var(--muted);font-size:0.75rem">${r.unit.split(" · ")[1]}</span></div>
+          </div>`
+          )
+          .join("") +
+        `<table class="bench-subtable">
+          <thead><tr><th>Dec 14–22, 2026 Breakthrough</th><th>Paper / Release</th><th>Measured Gain vs. Baseline</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--cyan);font-weight:600">Spec-MK MegaKernel</td><td>arXiv:2612.30452 (Dec 18)</td><td style="color:var(--green);font-weight:600">0.0 diff · 1.34–1.47× vs SGLang (B200) · 1.38–1.54× (MI350X)</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">Adaptive 2/3/4-Bit MoE</td><td>arXiv:2612.31103 (Dec 21)</td><td style="color:var(--green)">+6.0 dB/plane · 4.48× less traffic · 8.93× lower MSE vs uniform 2b</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">SealKV / DEFECT / KV-Cheese</td><td>arXiv:2612.02036 / 22714 / 22802</td><td style="color:var(--green)">22.94 dB 2b · 5.51× lower logit MSE @ 2.13 BPE · 60% evict, 0 reprefill, 2.3× tput</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">ARCA &amp; Ville e-Process</td><td>arXiv:2612.31065 / 04034</td><td style="color:var(--green);font-weight:600">ARCA 66.7→90.0% @ 3.27× fewer toks · e-Process -59.8% (Type-I 0.0275)</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">TrieDecision (Open-Set)</td><td>arXiv:2612.30851 (Dec 17)</td><td style="color:var(--green)">0.0 upward/lateral leakage · 3.21× FLOP speedup · 93.9% vs 42.1% acc</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">CALICO / MeTAPlan / Push</td><td>arXiv:2612.03945 / 03543 / 08401</td><td style="color:var(--green);font-weight:600">-95.0% overconf (9.76× regret cut) · -55.4% CF TTA MSE (+20 pp plan) · +3.0 pp Sudoku</td></tr>
+          </tbody>
+        </table>`
+      );
+    },
+  },
   jepa: {
-    note: "Parameter-matched (~21.4K params) CPU PyTorch ablations (seed=42, 125/125 pytest passing) proving OmniFlow-WM strictly beats Deterministic JEPA (LeWM + SIGReg) across multimodal branching, OOD distractors, long-horizon safe planning, and epistemic uncertainty. Source: drmysore/jepa-frontier-research-2026 benchmarks/beyond_jepa_results.json.",
+    note: "Parameter-matched (~21.4K params) CPU PyTorch ablations (seed=42, 139/139 pytest passing) proving OmniFlow-WM strictly beats Deterministic JEPA (LeWM + SIGReg) across multimodal branching, OOD distractors, long-horizon safe planning, and epistemic uncertainty, plus Dec 2026 CALICO & MeTAPlan. Source: drmysore/jepa-frontier-research-2026.",
     render() {
       const rows = [
         { label: "OmniFlow-WM (Full)", val: 100.0, unit: "% plan · 100% hazard avoid · 0.0649 OOD MSE", pct: 100, primary: true },
@@ -106,7 +143,7 @@ const BENCHMARKS = {
           <thead><tr><th>Architecture / Axis</th><th>Baseline (Det-JEPA / LeWM)</th><th>Beyond-JEPA Measured Result</th></tr></thead>
           <tbody>
             <tr><td style="color:var(--cyan);font-weight:600">OmniFlow-WM (All 4 Axes)</td><td>1.301 mode · 0.916 OOD · 0.545 h=8 · 12.5% plan</td><td style="color:var(--green);font-weight:600">0.221 (5.9×) · 0.065 (14.1×) · 0.091 (6.0×) · 100% plan · 0.990 AUROC</td></tr>
-            <tr><td style="color:var(--cyan);font-weight:600">OmniFlow Test-Time Scaling</td><td>Fixed 1-step (flat 1.3005 error)</td><td style="color:var(--green)">ODE N=1→8: 0.704→0.239 · Particles K=1→8: 1.073→0.229 (4.69×)</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">CALICO &amp; MeTAPlan (Dec '26)</td><td>2.449 overconf · 47.8% fail · 30% Naive TTA</td><td style="color:var(--green);font-weight:600">0.123 (-95%) · 4.2% fail · 9.76× regret cut · 50% TTA plan (-55.4% CF MSE)</td></tr>
             <tr><td style="color:var(--cyan);font-weight:600">MoP-JEPA &amp; S-JEPA (Paradox)</td><td>100.0% midpoint collapse · 1.181 Chamfer</td><td style="color:var(--green);font-weight:600">0.46% collapse (MoP) · 0.081 Chamfer (14.5×) · 100% coverage · 1.000 AUROC</td></tr>
             <tr><td style="color:var(--cyan);font-weight:600">Flow-JEPA (arXiv:2608.29029)</td><td>OOD R² 0.541 · OOD CEM 68.8% · OOD MSE 0.306</td><td style="color:var(--green)">OOD R² 0.845 · OOD CEM 81.3% · 1.62× lower OOD MSE · 3.20× ODE scaling</td></tr>
             <tr><td style="color:var(--cyan);font-weight:600">Semigroup + Fork-JEPA</td><td>h=8 LRC 0.885 · 89.8% counterfactual acc</td><td style="color:var(--green)">h=8 LRC 0.289 (3.06×) · 8.03× composition gap · 97.3% action ranking</td></tr>
@@ -153,7 +190,7 @@ function renderBench(key) {
 
 document.addEventListener("DOMContentLoaded", () => {
   // Initial benchmark view
-  renderBench("gateway");
+  renderBench("dec2026");
 
   // Benchmark tab switching
   document.querySelectorAll(".bench-btn").forEach((btn) => {
