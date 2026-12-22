@@ -117,6 +117,43 @@ const BENCHMARKS = {
       );
     },
   },
+  radar200: {
+    note: "Live GitHub-verified 200-repository Frontier AI Radar (4,810,764 combined stars across 8 domains × 25 repos). Currently 37/200 contributed (45 verified DCO-signed PR branches); automated daily waves process the remaining 163 repos. Source: drmysore/frontier-ai-200-radar.",
+    render() {
+      const rows = [
+        { label: "Speculative & Edge (19/25)", val: 76.0, unit: "% · 19 branches", pct: 76.0, primary: true },
+        { label: "Inference & Serving (8/25)", val: 32.0, unit: "% · 14 branches", pct: 32.0, primary: true },
+        { label: "JEPA & World Models (4/25)", val: 16.0, unit: "% · 4 branches (Wave 5)", pct: 16.0, primary: true },
+        { label: "GPU Kernels & Quant (4/25)", val: 16.0, unit: "% · 6 branches", pct: 16.0, primary: false },
+        { label: "Frontier Arch & RLVR (2/50)", val: 4.0, unit: "% · 2 branches (FLA, verl)", pct: 10.0, primary: false },
+      ];
+      return (
+        rows
+          .map(
+            (r) => `
+          <div class="bench-row">
+            <div class="bench-label">${r.label}</div>
+            <div class="bar-track">
+              <div class="bar-fill ${r.primary ? "" : "muted-bar"}" style="width:${r.pct}%"></div>
+            </div>
+            <div class="bench-val">${r.val.toFixed(0)}% <span style="color:var(--muted);font-size:0.75rem">${r.unit.split(" · ")[1]}</span></div>
+          </div>`
+          )
+          .join("") +
+        `<table class="bench-subtable">
+          <thead><tr><th>Day 1 Wave 5 Repo</th><th>Domain</th><th>Verified Upstream Fix &amp; CPU Tests</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--cyan);font-weight:600">facebookresearch/vjepa2</td><td>JEPA / World Models</td><td style="color:var(--green)">Fixed singleton .squeeze() &amp; grid_size // 16 div-by-zero (10/10 pytest)</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">galilai-group/lejepa</td><td>JEPA / World Models</td><td style="color:var(--green)">Removed undeclared scipy dep via closed-form (i-1)!! moments (143/143 pytest)</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">lucas-maes/le-wm</td><td>JEPA / World Models</td><td style="color:var(--green)">Fixed SIGReg bf16/fp16/fp64 dtype crash &amp; autocast fp32 precision (17/17 pytest)</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">MLO-lab/LeVJEPA</td><td>JEPA / World Models</td><td style="color:var(--green)">Fixed SIGReg dtype/device alignment + norm guard (20/20 incl. fp64 gradcheck)</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">fla-org/flash-linear-attention</td><td>Frontier Arch (KDA)</td><td style="color:var(--green);font-weight:600">Fixed upper-triangular FP32 exp() overflow NaN grads in KDA (6/6 + ruff clean)</td></tr>
+            <tr><td style="color:var(--cyan);font-weight:600">verl-project/verl</td><td>RLVR / Post-Training</td><td style="color:var(--green);font-weight:600">Hardened PPO IS/RS threshold parser vs NaN/inf/bool/0 K1 (64/64 + ruff clean)</td></tr>
+          </tbody>
+        </table>`
+      );
+    },
+  },
   jepa: {
     note: "Parameter-matched (~21.4K params) CPU PyTorch ablations (seed=42, 139/139 pytest passing) proving OmniFlow-WM strictly beats Deterministic JEPA (LeWM + SIGReg) across multimodal branching, OOD distractors, long-horizon safe planning, and epistemic uncertainty, plus Dec 2026 CALICO & MeTAPlan. Source: drmysore/jepa-frontier-research-2026.",
     render() {
