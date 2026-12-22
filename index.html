@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>drmysore — GPU, AI Inference &amp; Edge Systems Architect</title>
+  <meta name="description" content="Portfolio of drmysore: GPU & performance architecture, disaggregated LLM inference serving, KV-cache optimization, edge computing, and low-latency systems in Go, Rust, C++, and Python." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>drmysore</span>
+      </a>
+      <div class="nav-links">
+        <a href="#projects">Systems</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#edge">Edge &amp; Stack</a>
+        <a href="#opensource">Open Source</a>
+        <a href="https://github.com/drmysore" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="container hero">
+      <div class="eyebrow">
+        <span class="pulse"></span>
+        <span>NYC · Remote US · AI Inference &amp; Edge Systems</span>
+      </div>
+      <h1>GPU, AI Inference &amp;<br /><span class="accent">Edge Systems Architect</span></h1>
+      <p class="hero-sub">
+        I design and benchmark low-latency serving infrastructure—from disaggregated prefill/decode
+        routing, tiered KV-cache offloading, and 4-bit quantization kernels down to heterogeneous
+        edge runtimes in <strong>Go</strong>, <strong>Rust</strong>, <strong>C++</strong>, and <strong>Python</strong>.
+        Background spans GPU performance architecture, algorithmic trading/HFT latency engineering,
+        and RL/GenAI systems.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore Flagship Systems</a>
+        <a href="#benchmarks" class="btn btn-secondary">View Measured Benchmarks</a>
+        <button id="copy-url-btn" class="btn btn-ghost" type="button">Copy Portfolio URL</button>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-card">
+          <div class="stat-val">902.1 <span class="unit">req/s</span></div>
+          <div class="stat-label">Go KV-aware P/D gateway (+21.7% vs RR)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">86.3%</div>
+          <div class="stat-label">Multi-turn prefix cache hit ratio</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">8.0×</div>
+          <div class="stat-label">MLA latent KV compression (87.5% saved)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">74</div>
+          <div class="stat-label">Public GitHub repositories &amp; forks</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Projects -->
+    <section id="projects" class="container section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">01 // Flagship Engineering</span>
+          <h2>Production Inference, Edge &amp; Research Systems</h2>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="inference" type="button">Inference</button>
+          <button class="filter-btn" data-filter="edge" type="button">Edge &amp; Runtime</button>
+          <button class="filter-btn" data-filter="research" type="button">Research</button>
+        </div>
+      </div>
+
+      <div class="project-grid">
+        <article class="card project-card" data-category="inference">
+          <div class="card-top">
+            <span class="tag tag-cyan">Go 1.24 · Python</span>
+            <span class="tag tag-green">CI Passing</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/llm-inference-gateway" target="_blank" rel="noopener noreferrer">llm-inference-gateway ↗</a></h3>
+          <p>
+            Zero-dependency Go control &amp; data plane for KV-cache-aware disaggregated Prefill/Decode
+            serving modeled on NVIDIA Dynamo, llm-d, and Mooncake Store. Features chained SHA-256
+            block-hash residency (HBM → DRAM → NVMe), async shadow routing, tenant token-bucket rate
+            limiting, priority SLO shedding, XID fault injection, graceful in-flight draining,
+            queue-depth autoscaling, OpenAI SSE API, and Prometheus <code>/metrics</code>.
+          </p>
+          <ul class="metrics-inline">
+            <li><strong>902.1 req/s</strong> live HTTP (kv_aware)</li>
+            <li><strong>7/7</strong> <code>go test -race</code></li>
+            <li><strong>4</strong> hardware profiles incl. B300 &amp; TT-Metal</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://github.com/drmysore/llm-inference-gateway/blob/main/BENCHMARKS.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a>
+            <a href="https://github.com/drmysore/llm-inference-gateway" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="inference">
+          <div class="card-top">
+            <span class="tag tag-cyan">PyTorch · Quantization</span>
+            <span class="tag tag-green">66 Tests Passing</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/inference-frontier-2026" target="_blank" rel="noopener noreferrer">inference-frontier-2026 ↗</a></h3>
+          <p>
+            CPU-verifiable reference implementations and reproducible benchmarks for late-2026 LLM
+            inference techniques: NVFP4/MXFP4/MixFP4 quantization, DFlash block-diffusion speculative
+            decoding, 3-tier GPU → RAM → NVMe MoE offloading, MLA latent KV compression, H2O-style
+            eviction, disaggregated P/D radix scheduling, and a Top-30 ecosystem dossier. Open PR #1
+            adds paged block tables, trace replay, and a Triton E2M1 kernel path.
+          </p>
+          <ul class="metrics-inline">
+            <li><strong>+5.39 dB</strong> NVFP4 vs MXFP4 SQNR</li>
+            <li><strong>3.90×</strong> DFlash vs 2.90× EAGLE</li>
+            <li><strong>0.9996</strong> sink_h2o needle cosine</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://github.com/drmysore/inference-frontier-2026/pull/1" target="_blank" rel="noopener noreferrer">PR #1 (Proposals 1–5) →</a>
+            <a href="https://github.com/drmysore/inference-frontier-2026" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="edge">
+          <div class="card-top">
+            <span class="tag tag-purple">Rust · Edge GPU</span>
+            <span class="tag">Heterogeneous Compute</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/Flowtide" target="_blank" rel="noopener noreferrer">Flowtide ↗</a></h3>
+          <p>
+            Visual block-graph agentic execution engine built in Rust featuring heterogeneous GPU
+            compute scheduling, a dynamic kernel registry, and an 11-screen control interface for
+            composing and executing multi-stage AI workflows across local and distributed compute.
+          </p>
+          <ul class="metrics-inline">
+            <li><strong>Rust</strong> runtime</li>
+            <li>Dynamic kernel registry</li>
+            <li>Heterogeneous GPU execution</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://github.com/drmysore/Flowtide" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="edge">
+          <div class="card-top">
+            <span class="tag tag-purple">Embedded · Security</span>
+            <span class="tag">Edge Analysis</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/jioframes-firmware-analysis" target="_blank" rel="noopener noreferrer">jioframes-firmware-analysis ↗</a></h3>
+          <p>
+            Evidence-driven edge device firmware analysis, full system architecture mapping,
+            security hardening plan, and automation blueprint for constrained wearable/edge hardware.
+          </p>
+          <ul class="metrics-inline">
+            <li>System topology mapping</li>
+            <li>Hardening &amp; threat surface</li>
+            <li>Automation blueprint</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://github.com/drmysore/jioframes-firmware-analysis" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="research">
+          <div class="card-top">
+            <span class="tag tag-amber">Post-Training · Agents</span>
+            <span class="tag">LoRA / DPO / SimPO</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/agent-resilience-lab" target="_blank" rel="noopener noreferrer">agent-resilience-lab ↗</a></h3>
+          <p>
+            Behavioral failure discovery, multi-objective small language model (SLM) guardrails for
+            low-latency edge/on-device gating, and LoRA/SupCon/DPO/SimPO post-training workflows for
+            tool-using AI agents.
+          </p>
+          <ul class="metrics-inline">
+            <li>SLM guardrail routing</li>
+            <li>Failure discovery harness</li>
+            <li>DPO / SimPO pipelines</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://github.com/drmysore/agent-resilience-lab" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="research">
+          <div class="card-top">
+            <span class="tag tag-amber">World Models · JEPA</span>
+            <span class="tag">PyTorch Benchmarks</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/jepa-frontier-research-2026" target="_blank" rel="noopener noreferrer">JEPA Frontier Suite ↗</a></h3>
+          <p>
+            Series of reproducible PyTorch implementations and CPU benchmarks spanning LeWorldModel
+            (SIGReg), 3-level hierarchical H-JEPA, counterfactual residual-reuse JEPA, and
+            Augmented Lagrangian multiple-shooting latent planners.
+          </p>
+          <ul class="metrics-inline">
+            <li><code>jepa-planner-benchmark</code></li>
+            <li><code>hjepa-hierarchical-planner</code></li>
+            <li><code>counterfactual-jepa-whatif</code></li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://github.com/drmysore/ami-world-models-hub" target="_blank" rel="noopener noreferrer">Portfolio Hub →</a>
+            <a href="https://github.com/drmysore/jepa-frontier-research-2026" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Benchmarks -->
+    <section id="benchmarks" class="container section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">02 // Measured Evidence</span>
+          <h2>Interactive Benchmark Explorer</h2>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Benchmark view">
+          <button class="bench-btn active" data-bench="gateway" type="button">Go P/D Gateway</button>
+          <button class="bench-btn" data-bench="engine" type="button">Engine Internals</button>
+          <button class="bench-btn" data-bench="parity" type="button">Cross-Stack Parity</button>
+        </div>
+      </div>
+
+      <div class="card bench-panel">
+        <div id="bench-content"></div>
+        <p id="bench-note" class="bench-note"></p>
+      </div>
+    </section>
+
+    <!-- Edge Computing & Serving Stack -->
+    <section id="edge" class="container section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">03 // Architecture Scope</span>
+          <h2>Cloud Inference, Edge Computing &amp; Platform Stack</h2>
+        </div>
+      </div>
+
+      <div class="stack-grid">
+        <div class="card stack-card">
+          <h3>Datacenter LLM Serving</h3>
+          <p class="stack-desc">High-throughput serving, disaggregated prefill/decode, and KV-cache routing.</p>
+          <div class="pill-wrap">
+            <span>vLLM</span><span>SGLang</span><span>NVIDIA Dynamo</span><span>llm-d</span>
+            <span>Mooncake Store</span><span>LMCache</span><span>NIXL</span><span>FlashInfer</span>
+            <span>FlashMLA</span><span>Triton</span><span>DFlash</span><span>SpecForge</span>
+          </div>
+        </div>
+
+        <div class="card stack-card">
+          <h3>Edge &amp; Heterogeneous Compute</h3>
+          <p class="stack-desc">Running frontier &amp; MoE models across consumer GPUs, CPUs, NVMe, and custom silicon.</p>
+          <div class="pill-wrap">
+            <span>llama.cpp</span><span>GPU/RAM/NVMe MoE Tiering</span><span>NVFP4 / MXFP4 / FP8</span>
+            <span>Tenstorrent BFP8</span><span>AWS Trainium / NKI</span><span>Apple Silicon / MLX</span>
+            <span>Portable C99 / Zig</span><span>Blackwell / GB200 / MI355X</span><span>Embedded Firmware</span>
+          </div>
+        </div>
+
+        <div class="card stack-card">
+          <h3>Production Platform &amp; Reliability</h3>
+          <p class="stack-desc">Control planes, observability, SLO protection, and HFT-informed latency discipline.</p>
+          <div class="pill-wrap">
+            <span>Go (stdlib)</span><span>Rust</span><span>C / C++</span><span>Python / PyTorch</span>
+            <span>OpenAI SSE APIs</span><span>Prometheus /metrics</span><span>Shadow Routing</span>
+            <span>Token-Bucket RL</span><span>SLO Shedding</span><span>XID Fault / Drain</span>
+            <span>Autoscaling</span><span>GitHub Actions CI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source & Ecosystem -->
+    <section id="opensource" class="container section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">04 // Open Source &amp; Tracked Ecosystem</span>
+          <h2>Pull Requests &amp; Active Inference Forks</h2>
+        </div>
+      </div>
+
+      <div class="oss-grid">
+        <div class="card oss-card">
+          <h3>Notable Pull Requests</h3>
+          <ul class="oss-list">
+            <li>
+              <a href="https://github.com/drmysore/inference-frontier-2026/pull/1" target="_blank" rel="noopener noreferrer">drmysore/inference-frontier-2026 #1</a>
+              <span class="tag tag-cyan">Open</span>
+              <p>Engineering Proposals 1–5: paged KV block-table integration, trace replay loader, Triton E2M1 kernel, and MI/GB200 benchmark harness.</p>
+            </li>
+            <li>
+              <a href="https://github.com/nebius/nebius-solutions-library/pull/807" target="_blank" rel="noopener noreferrer">nebius/nebius-solutions-library #807</a>
+              <span class="tag">Submitted</span>
+              <p>Added SSL/TLS and Keycloak authentication support for OSMO deployment workflows.</p>
+            </li>
+            <li>
+              <a href="https://github.com/b7r6/nixos-config/pull/7" target="_blank" rel="noopener noreferrer">b7r6/nixos-config #7</a>
+              <span class="tag tag-green">Merged</span>
+              <p>Added declarative NixOS system configuration module.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card oss-card">
+          <h3>Tracked Inference &amp; Edge Repositories</h3>
+          <p class="stack-desc">Active forks maintained on GitHub for study, benchmarking, and prototyping:</p>
+          <div class="repo-pills">
+            <a href="https://github.com/drmysore/vllm" target="_blank" rel="noopener noreferrer">vllm</a>
+            <a href="https://github.com/drmysore/sglang" target="_blank" rel="noopener noreferrer">sglang</a>
+            <a href="https://github.com/drmysore/dynamo" target="_blank" rel="noopener noreferrer">dynamo</a>
+            <a href="https://github.com/drmysore/llm-d" target="_blank" rel="noopener noreferrer">llm-d</a>
+            <a href="https://github.com/drmysore/Mooncake" target="_blank" rel="noopener noreferrer">Mooncake</a>
+            <a href="https://github.com/drmysore/LMCache" target="_blank" rel="noopener noreferrer">LMCache</a>
+            <a href="https://github.com/drmysore/nixl" target="_blank" rel="noopener noreferrer">nixl</a>
+            <a href="https://github.com/drmysore/triton" target="_blank" rel="noopener noreferrer">triton</a>
+            <a href="https://github.com/drmysore/flashinfer" target="_blank" rel="noopener noreferrer">flashinfer</a>
+            <a href="https://github.com/drmysore/FlashMLA" target="_blank" rel="noopener noreferrer">FlashMLA</a>
+            <a href="https://github.com/drmysore/dflash" target="_blank" rel="noopener noreferrer">dflash</a>
+            <a href="https://github.com/drmysore/SpecForge" target="_blank" rel="noopener noreferrer">SpecForge</a>
+            <a href="https://github.com/drmysore/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp</a>
+            <a href="https://github.com/drmysore/colibri" target="_blank" rel="noopener noreferrer">colibri</a>
+            <a href="https://github.com/drmysore/Strata" target="_blank" rel="noopener noreferrer">Strata</a>
+            <a href="https://github.com/drmysore/kimi-k3-in-c" target="_blank" rel="noopener noreferrer">kimi-k3-in-c</a>
+            <a href="https://github.com/drmysore/covex-neuron" target="_blank" rel="noopener noreferrer">covex-neuron</a>
+            <a href="https://github.com/drmysore/basalt" target="_blank" rel="noopener noreferrer">basalt</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="container section cta-section">
+      <div class="card cta-card">
+        <div>
+          <span class="kicker">05 // Connect</span>
+          <h2>Building fast, predictable AI inference or edge systems?</h2>
+          <p class="hero-sub" style="margin-bottom:0;">
+            Open to Staff / Principal / MTS AI Inference, Serving Platform, and Edge Systems roles
+            (Remote US or NYC). Reach out via GitHub or explore the source code directly.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://github.com/drmysore" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit GitHub Profile ↗</a>
+          <a href="https://github.com/drmysore/llm-inference-gateway" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Inspect Go Gateway</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>© 2026 drmysore · Built for speed, zero framework bloat.</span>
+    <span>Last updated December 2026 · <a href="https://github.com/drmysore/drmysore.github.io" target="_blank" rel="noopener noreferrer">Site Source</a></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
