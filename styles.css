@@ -395,6 +395,7 @@ h2 {
 /* Filter tabs */
 .filter-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
   padding: 0.28rem;
   border-radius: 10px;
