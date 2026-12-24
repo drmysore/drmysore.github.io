@@ -30,7 +30,7 @@ const BENCHMARKS = {
     },
   },
   engine: {
-    note: "CPU-verifiable PyTorch reference benchmarks & analytical simulations (Python 3.12, PyTorch 2.16.0+cpu, 270 passing unit tests). Source: drmysore/inference-frontier-2026 RESULTS.md.",
+    note: "CPU-verifiable PyTorch reference benchmarks & analytical simulations (Python 3.12, PyTorch 2.16.0+cpu, 536 passing unit tests). Source: drmysore/inference-frontier-2026 RESULTS.md.",
     render() {
       return `<table class="bench-subtable">
         <thead><tr><th>Module</th><th>Technique</th><th>Measured / Analytical Result</th></tr></thead>
@@ -43,6 +43,8 @@ const BENCHMARKS = {
           <tr><td>pd_scheduler.py</td><td>Disaggregated P/D + radix cache</td><td>Hit 47.6% → 84.4%; TTFT p50 5.4× faster*</td></tr>
           <tr><td>slo_scheduler.py</td><td>Chunked prefill + SLO admission</td><td style="color:var(--green)">Overload goodput 13.69 vs 0.11 req/s FCFS*</td></tr>
           <tr><td>cost_model.py</td><td>Cost/token (10 accelerators)</td><td>Q3-32B FP4 B=32: MI355X $0.2536/1M (3:1)*</td></tr>
+          <tr><td>hadamard_gptq.py</td><td>Hadamard rotation + GPTQ W4</td><td style="color:var(--green)">GPTQ W4 22.66 → 26.62 dB (+3.96) after rotation</td></tr>
+          <tr><td>cost_model_tco.py</td><td>Self-hosted TCO vs cloud</td><td>GB200 self-hosted break-even util 37.9%*</td></tr>
         </tbody>
       </table>`;
     },

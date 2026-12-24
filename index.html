@@ -116,14 +116,14 @@
         <article class="card project-card" data-category="inference">
           <div class="card-top">
             <span class="tag tag-cyan">PyTorch · Quantization</span>
-            <span class="tag tag-green">270 Tests Passing</span>
+            <span class="tag tag-green">536 Tests Passing</span>
           </div>
           <h3><a href="https://github.com/drmysore/inference-frontier-2026" target="_blank" rel="noopener noreferrer">inference-frontier-2026 ↗</a></h3>
           <p>
-            22 CPU-verifiable reference modules and reproducible benchmarks for late-2026 LLM
-            inference: NVFP4/MXFP4/MixFP4, DFlash &amp; online alignment, 3-tier MoE offloading &amp;
-            router prefetch, MLA+FP8 &amp; KIVI-2/4 KV compression, paged radix P/D scheduling,
-            CacheBlend, sparse NSA/DSA, hybrid DeltaNet, SLO admission, and cost-per-token modeling.
+            40 CPU-verifiable reference modules and reproducible benchmarks for late-2026 LLM
+            inference: NVFP4/MXFP4/MixFP4, DFlash &amp; adaptive spec routing, 3-tier MoE offloading &amp;
+            confidence-gated prefetch, MLA+FP8 &amp; QJL/entropy KV compression, paged radix P/D autoscaling,
+            CacheBlend, sparse NSA/DSA, hybrid DeltaNet, Hadamard GPTQ, SLO admission, and TCO modeling.
           </p>
           <ul class="metrics-inline">
             <li><strong>+5.39 dB</strong> NVFP4 vs MXFP4 SQNR</li>
@@ -247,9 +247,9 @@
       <div class="section-head">
         <div>
           <span class="kicker">03 // Inference Research Lab</span>
-          <h2>22 Cost-Effective Inference Modules</h2>
+          <h2>40 Cost-Effective Inference Modules</h2>
         </div>
-        <a href="https://github.com/drmysore/inference-frontier-2026" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">Repo &amp; 270 Tests ↗</a>
+        <a href="https://github.com/drmysore/inference-frontier-2026" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">Repo &amp; 536 Tests ↗</a>
       </div>
 
       <div class="card">
@@ -281,6 +281,24 @@
               <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/sparse_attn.py" target="_blank" rel="noopener noreferrer">sparse_attn.py</a></td><td class="lab-desc">Sparse NSA / DSA attention</td><td class="lab-res">DSA 2K B=32: 0.9990 cos (1.00 hit); DSv3.2 128K NSA 13.47× BW</td></tr>
               <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/slo_scheduler.py" target="_blank" rel="noopener noreferrer">slo_scheduler.py</a></td><td class="lab-desc">Chunked prefill + SLO admit</td><td class="lab-res">Overload goodput: 13.69 req/s (93.3%) vs FCFS 0.11 (0.8%)</td></tr>
               <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/weight_quant.py" target="_blank" rel="noopener noreferrer">weight_quant.py</a></td><td class="lab-desc">W4/W3/W2 RTN/AWQ/GPTQ/HQQ</td><td class="lab-res">W4 g=64: GPTQ 24.61 dB out SQNR vs HQQ 18.77, RTN 18.19 dB</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/adaptive_spec_router.py" target="_blank" rel="noopener noreferrer">adaptive_spec_router.py</a></td><td class="lab-desc">Adaptive specdec router (W2)</td><td class="lab-res">Mixed drift: $0.2505 vs best static $0.3491 (1.030x oracle)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/paged_mla_pd.py" target="_blank" rel="noopener noreferrer">paged_mla_pd.py</a></td><td class="lab-desc">MLA + FP8 + paged P/D (W2)</td><td class="lab-res">MLA-FP8 15.75x; TTFT p99 32.09 vs 40.98 ms GQA-FP16</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/dynamic_precision_moe.py" target="_blank" rel="noopener noreferrer">dynamic_precision_moe.py</a></td><td class="lab-desc">Dynamic-prec MoE tiering (W2)</td><td class="lab-res">wide_la_gated 2.58x (SQNR FAIL 11.75 dB); NVFP4 2.09x / 20.74 dB</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/pd_autoscaler.py" target="_blank" rel="noopener noreferrer">pd_autoscaler.py</a></td><td class="lab-desc">SLO-goodput P:D autoscaler (W2)</td><td class="lab-res">Elastic MPC +86.3% (516.6 vs 277.2 req/$); MPC 5s cold FAIL</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/cacheblend_slo.py" target="_blank" rel="noopener noreferrer">cacheblend_slo.py</a></td><td class="lab-desc">CacheBlend + FP8 + SLO (W2)</td><td class="lab-res">MLA-FP8 adaptive_rq_shed: 82.0% goodput, p99 542.5 ms</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/pd_precision_asymmetry.py" target="_blank" rel="noopener noreferrer">pd_precision_asymmetry.py</a></td><td class="lab-desc">P/D precision asymmetry (W2)</td><td class="lab-res">Pareto mi355x:mxfp4-P: 7.64 ms, $0.4606</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/entropy_kv_quant.py" target="_blank" rel="noopener noreferrer">entropy_kv_quant.py</a></td><td class="lab-desc">Entropy-guided KV bits (W2)</td><td class="lab-res">4.03x at 3.969 bpe, needle cos 0.99944</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/sparse_kivi_kv.py" target="_blank" rel="noopener noreferrer">sparse_kivi_kv.py</a></td><td class="lab-desc">DSA/NSA + KIVI-2b KV (W2)</td><td class="lab-res">Adaptive dense_32fact recall 0.04 → 0.41</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/hybrid_cache_budget.py" target="_blank" rel="noopener noreferrer">hybrid_cache_budget.py</a></td><td class="lab-desc">GDN/SSM + MLA budget (W2)</td><td class="lab-res">water_filling 100.0% recall vs 37.5% uniform</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/edge_cloud_cascade.py" target="_blank" rel="noopener noreferrer">edge_cloud_cascade.py</a></td><td class="lab-desc">Edge-cloud cascade / SD (W2)</td><td class="lab-res">unified: $0.1644/1M, 73.0% cloud save, 0.0% leak</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/trace_importers.py" target="_blank" rel="noopener noreferrer">trace_importers.py</a></td><td class="lab-desc">Mooncake / Azure importers (W2)</td><td class="lab-res">Mooncake toolagent block-prefix hit 39.7%</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/cost_model_tco.py" target="_blank" rel="noopener noreferrer">cost_model_tco.py</a></td><td class="lab-desc">TP scaling, INT8 &amp; TCO (W2)</td><td class="lab-res">GB200 TP=8 5.34x; self-hosted break-even 37.9%</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/wq_vs_nvfp4.py" target="_blank" rel="noopener noreferrer">wq_vs_nvfp4.py</a></td><td class="lab-desc">INT4 WQ vs FP4 (W2)</td><td class="lab-res">Student-t: GPTQ g=64 24.61 vs NVFP4 20.76 dB</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/hadamard_gptq.py" target="_blank" rel="noopener noreferrer">hadamard_gptq.py</a></td><td class="lab-desc">Hadamard + GPTQ/RTN (W2)</td><td class="lab-res">GPTQ W4 g=128: 22.66 → 26.62 dB (+3.96)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/qjl_kv.py" target="_blank" rel="noopener noreferrer">qjl_kv.py</a></td><td class="lab-desc">QJL 1-bit residual KV (W2)</td><td class="lab-res">TQ-MSE 2b Top-1% bias -0.9259 → +0.0515</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/mla_blend.py" target="_blank" rel="noopener noreferrer">mla_blend.py</a></td><td class="lab-desc">CacheBlend for MLA latent (W2)</td><td class="lab-res">HKVD-Latent rel L2 0.01022 vs naive 0.06925</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/confident_moe_prefetch.py" target="_blank" rel="noopener noreferrer">confident_moe_prefetch.py</a></td><td class="lab-desc">Conf-gated MoE prefetch (W2)</td><td class="lab-res">conf_gate 0.95: 10.60 tok/s, 1.17x vs LRU</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/decode_preemption.py" target="_blank" rel="noopener noreferrer">decode_preemption.py</a></td><td class="lab-desc">Paged-KV preemption (W2)</td><td class="lab-res">MLA-b16 swap OH 29.3 vs 208.4 ms GQA-b16</td></tr>
             </tbody>
           </table>
         </div>
