@@ -632,15 +632,195 @@ h2 {
   text-decoration: none;
 }
 
+/* Research Lab, Cost Explorer & AI Radar */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lab-table td.lab-desc {
+  font-family: var(--sans);
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.lab-table td a {
+  color: var(--cyan);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.lab-table td a:hover {
+  text-decoration: underline;
+}
+
+.lab-table td.lab-res {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.explorer-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.control-group label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.control-group select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.control-group select:focus,
+.control-group select:hover {
+  border-color: var(--cyan);
+}
+
+.explorer-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.kpi-box {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.kpi-box .kpi-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.kpi-box .kpi-val {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.kpi-box .kpi-val.accent-green { color: var(--green); }
+.kpi-box .kpi-val.accent-cyan { color: var(--cyan); }
+.kpi-box .kpi-val.accent-amber { color: var(--amber); }
+
+.explorer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+}
+
+.explorer-meta a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.explorer-meta a:hover {
+  text-decoration: underline;
+}
+
+.radar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+}
+
+.radar-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.98rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.radar-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.radar-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.radar-item-top a {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--cyan);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.radar-item-top a:hover {
+  text-decoration: underline;
+}
+
+.radar-stars {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+.radar-desc {
+  font-size: 0.79rem;
+  color: var(--muted);
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+
 @media (max-width: 900px) {
   .stat-strip { grid-template-columns: repeat(2, 1fr); }
-  .project-grid, .stack-grid, .oss-grid { grid-template-columns: 1fr; }
+  .project-grid, .stack-grid, .oss-grid, .radar-grid { grid-template-columns: 1fr; }
+  .explorer-controls { grid-template-columns: repeat(2, 1fr); }
+  .explorer-kpis { grid-template-columns: repeat(2, 1fr); }
   .bench-row { grid-template-columns: 130px 1fr 100px; }
   .nav-links a:not(.btn) { display: none; }
 }
 
 @media (max-width: 520px) {
   .stat-strip { grid-template-columns: 1fr; }
+  .explorer-controls, .explorer-kpis { grid-template-columns: 1fr; }
   .bench-row { grid-template-columns: 1fr; gap: 0.35rem; }
   .bench-val { text-align: left; }
 }

@@ -22,8 +22,11 @@
       <div class="nav-links">
         <a href="#projects">Systems</a>
         <a href="#benchmarks">Benchmarks</a>
-        <a href="#edge">Edge &amp; Stack</a>
-        <a href="#opensource">Open Source</a>
+        <a href="#lab">Lab</a>
+        <a href="#cost">Cost Explorer</a>
+        <a href="#radar">AI Radar</a>
+        <a href="#edge">Stack</a>
+        <a href="#opensource">OSS</a>
         <a href="https://github.com/drmysore" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">GitHub ↗</a>
       </div>
     </nav>
@@ -113,15 +116,14 @@
         <article class="card project-card" data-category="inference">
           <div class="card-top">
             <span class="tag tag-cyan">PyTorch · Quantization</span>
-            <span class="tag tag-green">66 Tests Passing</span>
+            <span class="tag tag-green">270 Tests Passing</span>
           </div>
           <h3><a href="https://github.com/drmysore/inference-frontier-2026" target="_blank" rel="noopener noreferrer">inference-frontier-2026 ↗</a></h3>
           <p>
-            CPU-verifiable reference implementations and reproducible benchmarks for late-2026 LLM
-            inference techniques: NVFP4/MXFP4/MixFP4 quantization, DFlash block-diffusion speculative
-            decoding, 3-tier GPU → RAM → NVMe MoE offloading, MLA latent KV compression, H2O-style
-            eviction, disaggregated P/D radix scheduling, and a Top-30 ecosystem dossier. Open PR #1
-            adds paged block tables, trace replay, and a Triton E2M1 kernel path.
+            22 CPU-verifiable reference modules and reproducible benchmarks for late-2026 LLM
+            inference: NVFP4/MXFP4/MixFP4, DFlash &amp; online alignment, 3-tier MoE offloading &amp;
+            router prefetch, MLA+FP8 &amp; KIVI-2/4 KV compression, paged radix P/D scheduling,
+            CacheBlend, sparse NSA/DSA, hybrid DeltaNet, SLO admission, and cost-per-token modeling.
           </p>
           <ul class="metrics-inline">
             <li><strong>+5.39 dB</strong> NVFP4 vs MXFP4 SQNR</li>
@@ -240,11 +242,142 @@
       </div>
     </section>
 
+    <!-- Inference Research Lab -->
+    <section id="lab" class="container section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">03 // Inference Research Lab</span>
+          <h2>22 Cost-Effective Inference Modules</h2>
+        </div>
+        <a href="https://github.com/drmysore/inference-frontier-2026" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">Repo &amp; 270 Tests ↗</a>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table class="bench-subtable lab-table">
+            <thead>
+              <tr><th>Module</th><th>Focus</th><th>Headline Result (RESULTS.md)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/nvfp4.py" target="_blank" rel="noopener noreferrer">nvfp4.py</a></td><td class="lab-desc">NVFP4 / MXFP4 / MixFP4</td><td class="lab-res">+5.39 dB outlier SQNR (21.09 vs 15.70 dB); MixFP4 23.62 dB uniform</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/dflash_spec.py" target="_blank" rel="noopener noreferrer">dflash_spec.py</a></td><td class="lab-desc">DFlash block-diffusion specdec</td><td class="lab-res">3.90× vs 2.90× EAGLE (1.35× ratio; TV = 0.00525)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/moe_tiering.py" target="_blank" rel="noopener noreferrer">moe_tiering.py</a></td><td class="lab-desc">3-tier GPU→RAM→NVMe MoE</td><td class="lab-res">Zipf LFU 139.72 tok/s vs 38.13 tok/s uniform LRU (3.66×)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/pd_scheduler.py" target="_blank" rel="noopener noreferrer">pd_scheduler.py</a></td><td class="lab-desc">Disagg P/D + radix cache</td><td class="lab-res">Hit 47.6% → 84.4%; TTFT p50 57.03 → 10.45 ms (5.4×)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/mla_kv.py" target="_blank" rel="noopener noreferrer">mla_kv.py</a></td><td class="lab-desc">MLA compressed KV cache</td><td class="lab-res">8.0× compression (87.5% saved); max diff 1.64e-07</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/kv_eviction.py" target="_blank" rel="noopener noreferrer">kv_eviction.py</a></td><td class="lab-desc">KV eviction (sink_h2o)</td><td class="lab-res">0.9996 cosine sim vs 0.1759 (fifo), 0.0746 (sink_recent)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/hw_sim.py" target="_blank" rel="noopener noreferrer">hw_sim.py</a></td><td class="lab-desc">Analytical roofline (Top 30)</td><td class="lab-res">GB200 / MI355X / H200 / M4 Max / RTX 12GB+NVMe matrix</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/fp8_kv.py" target="_blank" rel="noopener noreferrer">fp8_kv.py</a></td><td class="lab-desc">FP8 KV vs MLA (8K–128K)</td><td class="lab-res">MLA-FP8-E4M3: 7.01× (584.0 B/tok/L, cos 0.998305 at 128K)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/paged_kv.py" target="_blank" rel="noopener noreferrer">paged_kv.py</a></td><td class="lab-desc">Paged block table + MLA</td><td class="lab-res">2 GB/P: MLA 0 evictions (5.89 ms) vs GQA 3439 (40.42 ms)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/traces.py" target="_blank" rel="noopener noreferrer">traces.py</a></td><td class="lab-desc">Trace loader &amp; MMBP replay</td><td class="lab-res">MMBP TTFT p50 96.70 → 56.99 ms; Markov MoE LFU 112.05 tok/s</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/dflash_online.py" target="_blank" rel="noopener noreferrer">dflash_online.py</a></td><td class="lab-desc">DFlash2 online alignment</td><td class="lab-res">Drifting stream: 1.99× static → 2.94× adaptive B + refresh</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/cost_model.py" target="_blank" rel="noopener noreferrer">cost_model.py</a></td><td class="lab-desc">Cost &amp; J/tok (10 GPUs/TPUs)</td><td class="lab-res">Q3-32B FP4 B=32: MI355X $0.2536, GB200 $0.2884/1M (3:1)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/kv_lowbit.py" target="_blank" rel="noopener noreferrer">kv_lowbit.py</a></td><td class="lab-desc">KIVI-2/4 &amp; TurboQuant-MSE</td><td class="lab-res">KIVI-4 g=64: 3.56× (cos 0.99295); TQ-2b: 7.53× ($1.15/1M out)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/spec_compare.py" target="_blank" rel="noopener noreferrer">spec_compare.py</a></td><td class="lab-desc">SD family crossover B*</td><td class="lab-res">H200 FP8: dflash 3.47× (B*=37), eagle3 3.36× (B*=13)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/moe_prefetch.py" target="_blank" rel="noopener noreferrer">moe_prefetch.py</a></td><td class="lab-desc">MoE router-lookahead prefetch</td><td class="lab-res">bus_idle_only 8.77 vs 3.93 eager (p_hit=0.50); oracle 11.23</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/kv_blend.py" target="_blank" rel="noopener noreferrer">kv_blend.py</a></td><td class="lab-desc">CacheBlend HKVD non-prefix</td><td class="lab-res">15% recomp: cos 0.99988; 24K NVMe piped TTFT 5.48× faster</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/kv_transfer.py" target="_blank" rel="noopener noreferrer">kv_transfer.py</a></td><td class="lab-desc">KV transfer &amp; pipelining</td><td class="lab-res">128K RoCEv2: 4,271.76 → 53.40 ms (98.8% hidden)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/edge_planner.py" target="_blank" rel="noopener noreferrer">edge_planner.py</a></td><td class="lab-desc">Edge fit &amp; decode planner</td><td class="lab-res">M4 Max Q4 32K: L3-70B 10.3, Gemma-4 26B-A4B 192 tok/s (FIT)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/hybrid_attn.py" target="_blank" rel="noopener noreferrer">hybrid_attn.py</a></td><td class="lab-desc">Hybrid GDN / SSM + MLA</td><td class="lab-res">GDN parity 5.96e-08; 7:1 GDN:MLA 128K: 34.36 → 1.33 GB</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/sparse_attn.py" target="_blank" rel="noopener noreferrer">sparse_attn.py</a></td><td class="lab-desc">Sparse NSA / DSA attention</td><td class="lab-res">DSA 2K B=32: 0.9990 cos (1.00 hit); DSv3.2 128K NSA 13.47× BW</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/slo_scheduler.py" target="_blank" rel="noopener noreferrer">slo_scheduler.py</a></td><td class="lab-desc">Chunked prefill + SLO admit</td><td class="lab-res">Overload goodput: 13.69 req/s (93.3%) vs FCFS 0.11 (0.8%)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/inference-frontier-2026/blob/main/src/inference_frontier/weight_quant.py" target="_blank" rel="noopener noreferrer">weight_quant.py</a></td><td class="lab-desc">W4/W3/W2 RTN/AWQ/GPTQ/HQQ</td><td class="lab-res">W4 g=64: GPTQ 24.61 dB out SQNR vs HQQ 18.77, RTN 18.19 dB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bench-note">
+          All numbers copied verbatim from <code>drmysore/inference-frontier-2026</code> <code>RESULTS.md</code>. Tensor accuracy checks run on CPU (<code>PyTorch 2.16.0+cpu</code>, 1 thread); throughput, latency, memory-scaling, and cost figures are <strong>analytical simulations, not hardware measurements</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cost-per-token Explorer -->
+    <section id="cost" class="container section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">04 // Cost-per-token Explorer</span>
+          <h2>Interactive Inference Economics Model</h2>
+        </div>
+        <span class="tag tag-amber">Analytical Model</span>
+      </div>
+
+      <div class="card">
+        <div id="cost-error" style="display:none;color:var(--amber);font-family:var(--mono);font-size:0.85rem;"></div>
+        <div id="cost-ui">
+          <div class="explorer-controls">
+            <div class="control-group">
+              <label for="cx-hw">Hardware</label>
+              <select id="cx-hw"></select>
+            </div>
+            <div class="control-group">
+              <label for="cx-model">Model</label>
+              <select id="cx-model"></select>
+            </div>
+            <div class="control-group">
+              <label for="cx-prec">Precision</label>
+              <select id="cx-prec"></select>
+            </div>
+            <div class="control-group">
+              <label for="cx-batch">Batch Size</label>
+              <select id="cx-batch"></select>
+            </div>
+            <div class="control-group">
+              <label for="cx-spec">Spec Decode Speedup</label>
+              <select id="cx-spec"></select>
+            </div>
+            <div class="control-group">
+              <label for="cx-prefix">Prefix Cache Hit</label>
+              <select id="cx-prefix"></select>
+            </div>
+          </div>
+
+          <div class="explorer-kpis">
+            <div class="kpi-box">
+              <div class="kpi-label">Blended $/1M tok (3:1)</div>
+              <div class="kpi-val accent-green" id="cx-bl-usd">—</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Input / Output $/1M</div>
+              <div class="kpi-val" id="cx-io-usd" style="font-size:0.98rem;padding-top:0.2rem;">—</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Decode / Prefill tok/s</div>
+              <div class="kpi-val accent-cyan" id="cx-tps" style="font-size:0.98rem;padding-top:0.2rem;">—</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Energy (Out J/tok)</div>
+              <div class="kpi-val accent-amber" id="cx-energy">—</div>
+            </div>
+          </div>
+
+          <div class="explorer-meta" id="cx-meta">Loading analytical model data...</div>
+        </div>
+        <p class="bench-note">
+          <strong>Analytical model, not hardware measurement.</strong> Precomputed grid (<code>data/cost_explorer.json</code>, <code>seq_len=4096</code>, <code>util=0.50</code>, 3:1 input:output ratio) derived from <code>inference-frontier-2026</code> <code>cost_model.py</code> using published cloud pricing and TDP snapshots.
+        </p>
+      </div>
+    </section>
+
+    <!-- Frontier AI Radar -->
+    <section id="radar" class="container section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">05 // Frontier AI Radar</span>
+          <h2>Live 200-Repository Tracker (Top 5 / Category)</h2>
+        </div>
+        <a href="https://github.com/drmysore/frontier-ai-200-radar" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">Full 200-Repo Radar ↗</a>
+      </div>
+
+      <div id="radar-grid" class="radar-grid"></div>
+      <p class="bench-note" id="radar-note">
+        Live GitHub API snapshot via <code>drmysore/frontier-ai-200-radar</code> (200 unique active repos across 8 categories).
+      </p>
+    </section>
+
     <!-- Edge Computing & Serving Stack -->
     <section id="edge" class="container section">
       <div class="section-head">
         <div>
-          <span class="kicker">03 // Architecture Scope</span>
+          <span class="kicker">06 // Architecture Scope</span>
           <h2>Cloud Inference, Edge Computing &amp; Platform Stack</h2>
         </div>
       </div>
@@ -287,7 +420,7 @@
     <section id="opensource" class="container section">
       <div class="section-head">
         <div>
-          <span class="kicker">04 // Open Source &amp; Tracked Ecosystem</span>
+          <span class="kicker">07 // Open Source &amp; Tracked Ecosystem</span>
           <h2>Pull Requests &amp; Active Inference Forks</h2>
         </div>
       </div>
@@ -345,7 +478,7 @@
     <section class="container section cta-section">
       <div class="card cta-card">
         <div>
-          <span class="kicker">05 // Connect</span>
+          <span class="kicker">08 // Connect</span>
           <h2>Building fast, predictable AI inference or edge systems?</h2>
           <p class="hero-sub" style="margin-bottom:0;">
             Open to Staff / Principal / MTS AI Inference, Serving Platform, and Edge Systems roles
