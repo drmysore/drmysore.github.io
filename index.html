@@ -25,6 +25,7 @@
         <a href="#lab">Lab</a>
         <a href="#cost">Cost Explorer</a>
         <a href="#radar">AI Radar</a>
+        <a href="#nextgen">Science Labs</a>
         <a href="#edge">Stack</a>
         <a href="#opensource">OSS</a>
         <a href="https://github.com/drmysore" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">GitHub ↗</a>
@@ -67,7 +68,7 @@
           <div class="stat-label">MLA latent KV compression (87.5% saved)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-val">74</div>
+          <div class="stat-val">78</div>
           <div class="stat-label">Public GitHub repositories &amp; forks</div>
         </div>
       </div>
@@ -201,22 +202,110 @@
         <article class="card project-card" data-category="research">
           <div class="card-top">
             <span class="tag tag-amber">World Models · JEPA</span>
-            <span class="tag">PyTorch Benchmarks</span>
+            <span class="tag tag-green">106 Tests Passing</span>
           </div>
           <h3><a href="https://github.com/drmysore/jepa-frontier-research-2026" target="_blank" rel="noopener noreferrer">JEPA Frontier Suite ↗</a></h3>
           <p>
-            Series of reproducible PyTorch implementations and CPU benchmarks spanning LeWorldModel
-            (SIGReg), 3-level hierarchical H-JEPA, counterfactual residual-reuse JEPA, and
-            Augmented Lagrangian multiple-shooting latent planners.
+            Reproducible PyTorch implementations and 10-suite CPU benchmarks spanning LeJEPA (SIGReg),
+            LeWorldModel, H-JEPA, LAPA two-stage pixel tuning, offline PushT/PointMaze replay loaders,
+            Hamiltonian <code>phys_jepa</code>, and synthetic regime <code>quant_jepa</code>.
           </p>
           <ul class="metrics-inline">
-            <li><code>jepa-planner-benchmark</code></li>
-            <li><code>hjepa-hierarchical-planner</code></li>
-            <li><code>counterfactual-jepa-whatif</code></li>
+            <li><strong>0.959</strong> pixel <code>|corr(Ĥ,H)|</code></li>
+            <li><strong>0.808</strong> regime AUROC</li>
+            <li><strong>10</strong> CLI suites</li>
           </ul>
           <div class="card-footer">
             <a href="https://github.com/drmysore/ami-world-models-hub" target="_blank" rel="noopener noreferrer">Portfolio Hub →</a>
             <a href="https://github.com/drmysore/jepa-frontier-research-2026" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="research">
+          <div class="card-top">
+            <span class="tag tag-purple">Quantum · QEC · MPS</span>
+            <span class="tag tag-green">90 Tests Passing</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/quantum-sim-lab" target="_blank" rel="noopener noreferrer">quantum-sim-lab ↗</a></h3>
+          <p>
+            CPU-verifiable quantum computing lab: statevector/density-matrix VQE with Kraus noise,
+            analytical <code>p=1</code> QAOA MaxCut, rotated <code>[[d²,1,d]]</code> surface-code MWPM threshold sweeps,
+            and 1D MPS tensor networks with ZNE/PEC error mitigation.
+          </p>
+          <ul class="metrics-inline">
+            <li><strong>7.99e-15</strong> H2 VQE err</li>
+            <li><strong>0.031 vs 0.109</strong> MWPM vs greedy</li>
+            <li><strong>91,180×</strong> GHZ MPS comp.</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://github.com/drmysore/quantum-sim-lab/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a>
+            <a href="https://github.com/drmysore/quantum-sim-lab" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="research">
+          <div class="card-top">
+            <span class="tag tag-cyan">Photonics · Optical AI</span>
+            <span class="tag tag-green">72 Tests Passing</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/photonics-sim-lab" target="_blank" rel="noopener noreferrer">photonics-sim-lab ↗</a></h3>
+          <p>
+            Integrated silicon photonics &amp; optical computing suite: Reck/Clements MZI meshes,
+            differentiable SVD optical neural networks, Si microring WDM link budgets, 1D TMM DBR/AR
+            stacks, paraxial split-step BPM, and Coherent Ising Machines.
+          </p>
+          <ul class="metrics-inline">
+            <li><strong>21.4×</strong> lower Clements loss inf.</li>
+            <li><strong>Q=184k</strong> Si microring</li>
+            <li><strong>3.39e-16</strong> BPM err</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://github.com/drmysore/photonics-sim-lab/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a>
+            <a href="https://github.com/drmysore/photonics-sim-lab" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="research">
+          <div class="card-top">
+            <span class="tag tag-amber">Physics · SciML</span>
+            <span class="tag tag-green">61 Tests Passing</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/physics-sciml-lab" target="_blank" rel="noopener noreferrer">physics-sciml-lab ↗</a></h3>
+          <p>
+            Computational physics &amp; Scientific ML suite: symplectic integrators &amp; Hamiltonian NNs,
+            autograd PINNs (Poisson/Heat/Burgers), Fourier Neural Operator zero-shot super-resolution,
+            D2Q9 BGK Lattice Boltzmann fluids, and 2D Lennard-Jones Verlet MD.
+          </p>
+          <ul class="metrics-inline">
+            <li><strong>8.26e-16</strong> Taylor-Green L2</li>
+            <li><strong>0.0239</strong> FNO 4× zero-shot</li>
+            <li><strong>1.25e-03</strong> Poiseuille L2</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://github.com/drmysore/physics-sciml-lab/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a>
+            <a href="https://github.com/drmysore/physics-sciml-lab" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="research">
+          <div class="card-top">
+            <span class="tag tag-purple">Quant Finance · Synthetic</span>
+            <span class="tag tag-green">68 Tests Passing</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/quant-finance-lab" target="_blank" rel="noopener noreferrer">quant-finance-lab ↗</a></h3>
+          <p>
+            Leak-free synthetic quant research lab (not financial advice): Avellaneda-Stoikov market
+            making, bivariate Hawkes MLE &amp; LOB OFI, BSM/Heston QE/GARCH(1,1) volatility, pure-NumPy
+            HRP, Purged K-Fold/CPCV, PBO, and Deflated Sharpe Ratio.
+          </p>
+          <ul class="metrics-inline">
+            <li><strong>0</strong> CPCV leakage pairs</li>
+            <li><strong>2.78e-16</strong> Newton IV err</li>
+            <li><strong>0.486</strong> RW PBO control</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://github.com/drmysore/quant-finance-lab/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a>
+            <a href="https://github.com/drmysore/quant-finance-lab" target="_blank" rel="noopener noreferrer">Source →</a>
           </div>
         </article>
       </div>
@@ -391,11 +480,53 @@
       </p>
     </section>
 
+    <!-- Next-Gen Science & Quant Labs -->
+    <section id="nextgen" class="container section">
+      <div class="section-head">
+        <div>
+          <span class="kicker">06 // Next-Gen Science &amp; Quant Labs</span>
+          <h2>Quantum, Photonics, Physics SciML &amp; Quant Finance</h2>
+        </div>
+        <span class="tag tag-green">291 New Tests Passing</span>
+      </div>
+
+      <div class="card">
+        <div class="table-scroll">
+          <table class="bench-subtable lab-table">
+            <thead>
+              <tr><th>Domain / Module</th><th>Repository</th><th>Headline Result (RESULTS.md)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="https://github.com/drmysore/quantum-sim-lab/blob/main/src/quantum_sim_lab/statevector_vqe.py" target="_blank" rel="noopener noreferrer">statevector_vqe.py</a></td><td class="lab-desc">quantum-sim-lab</td><td class="lab-res">Noiseless H2 VQE err 7.994e-15 Ha; 4q TFIM 2.309e-14</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quantum-sim-lab/blob/main/src/quantum_sim_lab/qaoa_maxcut.py" target="_blank" rel="noopener noreferrer">qaoa_maxcut.py</a></td><td class="lab-desc">quantum-sim-lab</td><td class="lab-res">Analytical p=1 err 8.88e-15; weighted 3-reg p=3 ratio 0.9136</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quantum-sim-lab/blob/main/src/quantum_sim_lab/surface_code_qec.py" target="_blank" rel="noopener noreferrer">surface_code_qec.py</a></td><td class="lab-desc">quantum-sim-lab</td><td class="lab-res">d=7, p=0.05: MWPM p_L 0.0310 vs greedy 0.1090 (below-thr 0.0000)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quantum-sim-lab/blob/main/src/quantum_sim_lab/mps_qem.py" target="_blank" rel="noopener noreferrer">mps_qem.py</a></td><td class="lab-desc">quantum-sim-lab</td><td class="lab-res">GHZ N=24 91,180.5× comp.; exact PEC bias 0.000000 (Γ²=2.86×)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/mzi_clements.py" target="_blank" rel="noopener noreferrer">mzi_clements.py</a></td><td class="lab-desc">photonics-sim-lab</td><td class="lab-res">Infidelity 4.441e-16; Clements cuts N=16 loss infid. 21.4×</td></tr>
+              <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/optical_nn.py" target="_blank" rel="noopener noreferrer">optical_nn.py</a></td><td class="lab-desc">photonics-sim-lab</td><td class="lab-res">Spiral ONN 100.0%; low-pwr SiPh 409.7 fJ/MAC* vs 500 CMOS FP16</td></tr>
+              <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/ring_wdm.py" target="_blank" rel="noopener noreferrer">ring_wdm.py</a></td><td class="lab-desc">photonics-sim-lab</td><td class="lab-res">Si ring Q=184,411; DBR R=0.995904; optical ≤ copper at ~0.5 m*</td></tr>
+              <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/bpm_ising.py" target="_blank" rel="noopener noreferrer">bpm_ising.py</a></td><td class="lab-desc">photonics-sim-lab</td><td class="lab-res">Gaussian BPM err 3.391e-16; CAC-CIM ER-16 p_s=0.906</td></tr>
+              <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/hamiltonian_nn.py" target="_blank" rel="noopener noreferrer">hamiltonian_nn.py</a></td><td class="lab-desc">physics-sciml-lab</td><td class="lab-res">Kepler L_z 1.121e-14 (yoshida4); noisy HNN drift 1.15e-02 vs 8.04e-02</td></tr>
+              <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/pinn_pde.py" target="_blank" rel="noopener noreferrer">pinn_pde.py</a></td><td class="lab-desc">physics-sciml-lab</td><td class="lab-res">Poisson hard-BC 4.839e-07; Heat 8.600e-05; Burgers 1.335e-02</td></tr>
+              <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/fno_navier.py" target="_blank" rel="noopener noreferrer">fno_navier.py</a></td><td class="lab-desc">physics-sciml-lab</td><td class="lab-res">Taylor-Green 8.264e-16; FNO1d 4× zero-shot SR 0.0239 vs CNN 0.4835</td></tr>
+              <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/lbm_verlet.py" target="_blank" rel="noopener noreferrer">lbm_verlet.py</a></td><td class="lab-desc">physics-sciml-lab</td><td class="lab-res">Poiseuille L2 1.249e-03; 2D LJ NVE drift 7.287e-05, g(r)=2.897</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/avellaneda_stoikov.py" target="_blank" rel="noopener noreferrer">avellaneda_stoikov.py</a></td><td class="lab-desc">quant-finance-lab</td><td class="lab-res">γ=0.10 Sharpe 9.10 vs 4.77 fixed (6.41 vs 1.90 w/ jumps)*</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/hawkes_lob.py" target="_blank" rel="noopener noreferrer">hawkes_lob.py</a></td><td class="lab-desc">quant-finance-lab</td><td class="lab-res">Hawkes MLE ratio 0.600 exact; OOS LOB AUC 0.678 → 0.557*</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/stochastic_vol.py" target="_blank" rel="noopener noreferrer">stochastic_vol.py</a></td><td class="lab-desc">quant-finance-lab</td><td class="lab-res">Parity 0.0; IV err 2.776e-16; Heston QE skew +11.59%; GARCH best*</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/portfolio_cpcv.py" target="_blank" rel="noopener noreferrer">portfolio_cpcv.py</a></td><td class="lab-desc">quant-finance-lab</td><td class="lab-res">CPCV 0 leakage vs 80 naive; HRP 1.00 vs 1/N 0.68; RW PBO 0.486*</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="bench-note">
+          All runs execute on CPU (<code>PyTorch 2.16.0+cpu</code>, <code>NumPy 2.5.5</code>, 1 thread). Asterisk (*) marks analytical energy/link models or <strong>synthetic financial simulations — research only, not hardware measurements, stock-market guarantees, or financial advice</strong>.
+        </p>
+      </div>
+    </section>
+
     <!-- Edge Computing & Serving Stack -->
     <section id="edge" class="container section">
       <div class="section-head">
         <div>
-          <span class="kicker">06 // Architecture Scope</span>
+          <span class="kicker">07 // Architecture Scope</span>
           <h2>Cloud Inference, Edge Computing &amp; Platform Stack</h2>
         </div>
       </div>
@@ -438,7 +569,7 @@
     <section id="opensource" class="container section">
       <div class="section-head">
         <div>
-          <span class="kicker">07 // Open Source &amp; Tracked Ecosystem</span>
+          <span class="kicker">08 // Open Source &amp; Tracked Ecosystem</span>
           <h2>Pull Requests &amp; Active Inference Forks</h2>
         </div>
       </div>
@@ -496,7 +627,7 @@
     <section class="container section cta-section">
       <div class="card cta-card">
         <div>
-          <span class="kicker">08 // Connect</span>
+          <span class="kicker">09 // Connect</span>
           <h2>Building fast, predictable AI inference or edge systems?</h2>
           <p class="hero-sub" style="margin-bottom:0;">
             Open to Staff / Principal / MTS AI Inference, Serving Platform, and Edge Systems roles
