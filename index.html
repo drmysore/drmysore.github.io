@@ -68,7 +68,7 @@
           <div class="stat-label">MLA latent KV compression (87.5% saved)</div>
         </div>
         <div class="stat-card">
-          <div class="stat-val">78</div>
+          <div class="stat-val">79</div>
           <div class="stat-label">Public GitHub repositories &amp; forks</div>
         </div>
       </div>
@@ -223,19 +223,19 @@
 
         <article class="card project-card" data-category="research">
           <div class="card-top">
-            <span class="tag tag-purple">Quantum · QEC · MPS</span>
-            <span class="tag tag-green">90 Tests Passing</span>
+            <span class="tag tag-purple">Quantum · QEC · Clifford</span>
+            <span class="tag tag-green">182 Tests Passing</span>
           </div>
           <h3><a href="https://github.com/drmysore/quantum-sim-lab" target="_blank" rel="noopener noreferrer">quantum-sim-lab ↗</a></h3>
           <p>
-            CPU-verifiable quantum computing lab: statevector/density-matrix VQE with Kraus noise,
-            analytical <code>p=1</code> QAOA MaxCut, rotated <code>[[d²,1,d]]</code> surface-code MWPM threshold sweeps,
-            and 1D MPS tensor networks with ZNE/PEC error mitigation.
+            8-module CPU quantum computing lab: statevector/density-matrix VQE, <code>p=1</code> QAOA MaxCut,
+            rotated <code>[[d²,1,d]]</code> surface-code MWPM, 1D MPS with ZNE/PEC, ZZ quantum kernel SVMs,
+            Grover/QFT/QPE, 128q Gottesman-Knill Clifford tableaux, and barren-plateau/QCBM compiling.
           </p>
           <ul class="metrics-inline">
-            <li><strong>7.99e-15</strong> H2 VQE err</li>
-            <li><strong>0.031 vs 0.109</strong> MWPM vs greedy</li>
+            <li><strong>49,042 gates/s</strong> 128q Clifford</li>
             <li><strong>91,180×</strong> GHZ MPS comp.</li>
+            <li><strong>0.031 vs 0.109</strong> MWPM vs greedy</li>
           </ul>
           <div class="card-footer">
             <a href="https://github.com/drmysore/quantum-sim-lab/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a>
@@ -245,19 +245,19 @@
 
         <article class="card project-card" data-category="research">
           <div class="card-top">
-            <span class="tag tag-cyan">Photonics · Optical AI</span>
-            <span class="tag tag-green">72 Tests Passing</span>
+            <span class="tag tag-cyan">Photonics · FDTD · Optical AI</span>
+            <span class="tag tag-green">128 Tests Passing</span>
           </div>
           <h3><a href="https://github.com/drmysore/photonics-sim-lab" target="_blank" rel="noopener noreferrer">photonics-sim-lab ↗</a></h3>
           <p>
-            Integrated silicon photonics &amp; optical computing suite: Reck/Clements MZI meshes,
-            differentiable SVD optical neural networks, Si microring WDM link budgets, 1D TMM DBR/AR
-            stacks, paraxial split-step BPM, and Coherent Ising Machines.
+            8-module silicon photonics &amp; optical computing suite: Reck/Clements MZI meshes, SVD ONNs,
+            Si microring WDM &amp; TMM stacks, paraxial BPM &amp; CIM Ising, 1D Yee-grid FDTD Maxwell,
+            photonic reservoir computing, 1D SSH topological edge states, and ASM metalenses/holography.
           </p>
           <ul class="metrics-inline">
             <li><strong>21.4×</strong> lower Clements loss inf.</li>
-            <li><strong>Q=184k</strong> Si microring</li>
-            <li><strong>3.39e-16</strong> BPM err</li>
+            <li><strong>Q=197.3 vs 197.7</strong> FDTD cavity</li>
+            <li><strong>MC=57.74</strong> spatial ESN</li>
           </ul>
           <div class="card-footer">
             <a href="https://github.com/drmysore/photonics-sim-lab/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a>
@@ -267,19 +267,19 @@
 
         <article class="card project-card" data-category="research">
           <div class="card-top">
-            <span class="tag tag-amber">Physics · SciML</span>
-            <span class="tag tag-green">61 Tests Passing</span>
+            <span class="tag tag-amber">Physics · SciML · Flow Match</span>
+            <span class="tag tag-green">102 Tests Passing</span>
           </div>
           <h3><a href="https://github.com/drmysore/physics-sciml-lab" target="_blank" rel="noopener noreferrer">physics-sciml-lab ↗</a></h3>
           <p>
-            Computational physics &amp; Scientific ML suite: symplectic integrators &amp; Hamiltonian NNs,
-            autograd PINNs (Poisson/Heat/Burgers), Fourier Neural Operator zero-shot super-resolution,
-            D2Q9 BGK Lattice Boltzmann fluids, and 2D Lennard-Jones Verlet MD.
+            8-module physics &amp; SciML suite: symplectic HNN &amp; Euler-Lagrange LNN, autograd PINNs,
+            zero-shot FNO, D2Q9 LBM &amp; LJ Verlet MD, <code>O(1)</code>-memory adjoint Neural ODEs,
+            DDPM vs Rectified Flow Matching on phase space, and split-operator FFT Schrödinger TDSE.
           </p>
           <ul class="metrics-inline">
-            <li><strong>8.26e-16</strong> Taylor-Green L2</li>
-            <li><strong>0.0239</strong> FNO 4× zero-shot</li>
-            <li><strong>1.25e-03</strong> Poiseuille L2</li>
+            <li><strong>7,045×</strong> adjoint mem cut</li>
+            <li><strong>14.6×</strong> FM vs DDPM NFE=4</li>
+            <li><strong>0.9641</strong> double-slit vis.</li>
           </ul>
           <div class="card-footer">
             <a href="https://github.com/drmysore/physics-sciml-lab/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a>
@@ -290,22 +290,45 @@
         <article class="card project-card" data-category="research">
           <div class="card-top">
             <span class="tag tag-purple">Quant Finance · Synthetic</span>
-            <span class="tag tag-green">68 Tests Passing</span>
+            <span class="tag tag-green">129 Tests Passing</span>
           </div>
           <h3><a href="https://github.com/drmysore/quant-finance-lab" target="_blank" rel="noopener noreferrer">quant-finance-lab ↗</a></h3>
           <p>
-            Leak-free synthetic quant research lab (not financial advice): Avellaneda-Stoikov market
-            making, bivariate Hawkes MLE &amp; LOB OFI, BSM/Heston QE/GARCH(1,1) volatility, pure-NumPy
-            HRP, Purged K-Fold/CPCV, PBO, and Deflated Sharpe Ratio.
+            8-module leak-free synthetic quant lab (not financial advice): Avellaneda-Stoikov, Hawkes LOB,
+            Heston QE/GARCH(1,1), HRP &amp; CPCV/PBO/DSR, Kalman cointegration pairs, Deep Hedging
+            (CVaR/entropic), Gaussian HMM + Barra Euler risk, and Almgren-Chriss optimal execution.
           </p>
           <ul class="metrics-inline">
-            <li><strong>0</strong> CPCV leakage pairs</li>
-            <li><strong>2.78e-16</strong> Newton IV err</li>
-            <li><strong>0.486</strong> RW PBO control</li>
+            <li><strong>8/8</strong> Deep Hedge CVaR wins</li>
+            <li><strong>86.33%</strong> HMM Viterbi acc.</li>
+            <li><strong>0.46%</strong> AC MC Std err</li>
           </ul>
           <div class="card-footer">
             <a href="https://github.com/drmysore/quant-finance-lab/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a>
             <a href="https://github.com/drmysore/quant-finance-lab" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </article>
+
+        <article class="card project-card" data-category="research">
+          <div class="card-top">
+            <span class="tag tag-cyan">Bio AI · Neuromorphic</span>
+            <span class="tag tag-green">31 Tests Passing</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/bio-neuro-frontier-lab" target="_blank" rel="noopener noreferrer">bio-neuro-frontier-lab ↗</a></h3>
+          <p>
+            Computational biology &amp; neuromorphic AI lab (synthetic CPU simulations):
+            <code>E(n)/SE(3)</code>-equivariant GNN (<code>EGNN</code>) for molecular energy/forces &amp;
+            protein contact-map invariance, Hodgkin-Huxley RK4 neurons, surrogate-gradient LIF SNNs,
+            and online STDP plasticity.
+          </p>
+          <ul class="metrics-inline">
+            <li><strong>3,793.4×</strong> OOD EGNN MAE</li>
+            <li><strong>100.0%</strong> XOR @ 96.1% sparsity</li>
+            <li><strong>4.68e-17</strong> STDP trace err</li>
+          </ul>
+          <div class="card-footer">
+            <a href="https://github.com/drmysore/bio-neuro-frontier-lab/blob/main/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks →</a>
+            <a href="https://github.com/drmysore/bio-neuro-frontier-lab" target="_blank" rel="noopener noreferrer">Source →</a>
           </div>
         </article>
       </div>
@@ -485,9 +508,9 @@
       <div class="section-head">
         <div>
           <span class="kicker">06 // Next-Gen Science &amp; Quant Labs</span>
-          <h2>Quantum, Photonics, Physics SciML &amp; Quant Finance</h2>
+          <h2>Quantum, Photonics, Physics SciML, Quant Finance &amp; Bio/Neuro AI</h2>
         </div>
-        <span class="tag tag-green">291 New Tests Passing</span>
+        <span class="tag tag-green">572 Tests Passing</span>
       </div>
 
       <div class="card">
@@ -501,23 +524,41 @@
               <tr><td><a href="https://github.com/drmysore/quantum-sim-lab/blob/main/src/quantum_sim_lab/qaoa_maxcut.py" target="_blank" rel="noopener noreferrer">qaoa_maxcut.py</a></td><td class="lab-desc">quantum-sim-lab</td><td class="lab-res">Analytical p=1 err 8.88e-15; weighted 3-reg p=3 ratio 0.9136</td></tr>
               <tr><td><a href="https://github.com/drmysore/quantum-sim-lab/blob/main/src/quantum_sim_lab/surface_code_qec.py" target="_blank" rel="noopener noreferrer">surface_code_qec.py</a></td><td class="lab-desc">quantum-sim-lab</td><td class="lab-res">d=7, p=0.05: MWPM p_L 0.0310 vs greedy 0.1090 (below-thr 0.0000)</td></tr>
               <tr><td><a href="https://github.com/drmysore/quantum-sim-lab/blob/main/src/quantum_sim_lab/mps_qem.py" target="_blank" rel="noopener noreferrer">mps_qem.py</a></td><td class="lab-desc">quantum-sim-lab</td><td class="lab-res">GHZ N=24 91,180.5× comp.; exact PEC bias 0.000000 (Γ²=2.86×)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quantum-sim-lab/blob/main/src/quantum_sim_lab/quantum_kernel_svm.py" target="_blank" rel="noopener noreferrer">quantum_kernel_svm.py</a></td><td class="lab-desc">quantum-sim-lab (W4)</td><td class="lab-res">Ad-hoc 1.000 vs RBF 0.600; circles RBF 1.000 vs ZZ 0.950; Var slope -1.761</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quantum-sim-lab/blob/main/src/quantum_sim_lab/grover_qpe.py" target="_blank" rel="noopener noreferrer">grover_qpe.py</a></td><td class="lab-desc">quantum-sim-lab (W4)</td><td class="lab-res">Grover err 9.63e-14; QFT vs DFT 5.28e-13; QPE Dirichlet err 1.58e-13</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quantum-sim-lab/blob/main/src/quantum_sim_lab/stabilizer_clifford.py" target="_blank" rel="noopener noreferrer">stabilizer_clifford.py</a></td><td class="lab-desc">quantum-sim-lab (W4)</td><td class="lab-res">Parity 7.22e-16; 128q Clifford 49,042 gates/s (64.2 KiB); 2q RB R²=0.98908</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quantum-sim-lab/blob/main/src/quantum_sim_lab/variational_compiling.py" target="_blank" rel="noopener noreferrer">variational_compiling.py</a></td><td class="lab-desc">quantum-sim-lab (W4)</td><td class="lab-res">Depth-12 global slope -1.2647 (Haar -1.3863); local 45.0× @ n=8; BAS TV 0.0001</td></tr>
               <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/mzi_clements.py" target="_blank" rel="noopener noreferrer">mzi_clements.py</a></td><td class="lab-desc">photonics-sim-lab</td><td class="lab-res">Infidelity 4.441e-16; Clements cuts N=16 loss infid. 21.4×</td></tr>
               <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/optical_nn.py" target="_blank" rel="noopener noreferrer">optical_nn.py</a></td><td class="lab-desc">photonics-sim-lab</td><td class="lab-res">Spiral ONN 100.0%; low-pwr SiPh 409.7 fJ/MAC* vs 500 CMOS FP16</td></tr>
               <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/ring_wdm.py" target="_blank" rel="noopener noreferrer">ring_wdm.py</a></td><td class="lab-desc">photonics-sim-lab</td><td class="lab-res">Si ring Q=184,411; DBR R=0.995904; optical ≤ copper at ~0.5 m*</td></tr>
               <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/bpm_ising.py" target="_blank" rel="noopener noreferrer">bpm_ising.py</a></td><td class="lab-desc">photonics-sim-lab</td><td class="lab-res">Gaussian BPM err 3.391e-16; CAC-CIM ER-16 p_s=0.906</td></tr>
+              <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/fdtd_1d.py" target="_blank" rel="noopener noreferrer">fdtd_1d.py</a></td><td class="lab-desc">photonics-sim-lab (W4)</td><td class="lab-res">Slab vs TMM 3.7132e-04; DBR 0.995898; cavity Q_lw=197.3, Q_rd=197.4 vs 197.7</td></tr>
+              <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/photonic_reservoir.py" target="_blank" rel="noopener noreferrer">photonic_reservoir.py</a></td><td class="lab-desc">photonics-sim-lab (W4)</td><td class="lab-res">Spatial ESN Mackey-Glass 1-step 0.0008, MC=57.74; NARMA-10 0.5160 vs AR 0.6894</td></tr>
+              <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/topological_photonics.py" target="_blank" rel="noopener noreferrer">topological_photonics.py</a></td><td class="lab-desc">photonics-sim-lab (W4)</td><td class="lab-res">Zak/π 1.000000 vs 0.000000; chiral std(E)=5.927e-08 vs 0.1189 on-site</td></tr>
+              <tr><td><a href="https://github.com/drmysore/photonics-sim-lab/blob/main/src/photonics_sim_lab/metasurface_phase.py" target="_blank" rel="noopener noreferrer">metasurface_phase.py</a></td><td class="lab-desc">photonics-sim-lab (W4)</td><td class="lab-res">ASM err 4.183e-15; FWHM/Airy 0.984; 5-spot GS PCC 0.9934 (82.42% eff.)</td></tr>
               <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/hamiltonian_nn.py" target="_blank" rel="noopener noreferrer">hamiltonian_nn.py</a></td><td class="lab-desc">physics-sciml-lab</td><td class="lab-res">Kepler L_z 1.121e-14 (yoshida4); noisy HNN drift 1.15e-02 vs 8.04e-02</td></tr>
               <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/pinn_pde.py" target="_blank" rel="noopener noreferrer">pinn_pde.py</a></td><td class="lab-desc">physics-sciml-lab</td><td class="lab-res">Poisson hard-BC 4.839e-07; Heat 8.600e-05; Burgers 1.335e-02</td></tr>
               <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/fno_navier.py" target="_blank" rel="noopener noreferrer">fno_navier.py</a></td><td class="lab-desc">physics-sciml-lab</td><td class="lab-res">Taylor-Green 8.264e-16; FNO1d 4× zero-shot SR 0.0239 vs CNN 0.4835</td></tr>
               <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/lbm_verlet.py" target="_blank" rel="noopener noreferrer">lbm_verlet.py</a></td><td class="lab-desc">physics-sciml-lab</td><td class="lab-res">Poiseuille L2 1.249e-03; 2D LJ NVE drift 7.287e-05, g(r)=2.897</td></tr>
+              <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/lagrangian_nn.py" target="_blank" rel="noopener noreferrer">lagrangian_nn.py</a></td><td class="lab-desc">physics-sciml-lab (W4)</td><td class="lab-res">Double pend λ_max=1.606±0.309 s⁻¹; noisy LNN drift 3.521 vs 1.674e+02</td></tr>
+              <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/neural_ode_adjoint.py" target="_blank" rel="noopener noreferrer">neural_ode_adjoint.py</a></td><td class="lab-desc">physics-sciml-lab (W4)</td><td class="lab-res">N=1024: 7,045× mem cut; LV extrap 1,520× (spiral MLP wins: 0.030 vs 0.257)</td></tr>
+              <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/diffusion_phys.py" target="_blank" rel="noopener noreferrer">diffusion_phys.py</a></td><td class="lab-desc">physics-sciml-lab (W4)</td><td class="lab-res">Double-well NFE=4: fm_rk2 SW1 0.0303 vs DDPM 0.4430 (14.6×); guide 30.3×</td></tr>
+              <tr><td><a href="https://github.com/drmysore/physics-sciml-lab/blob/main/src/physics_sciml_lab/spectral_schrodinger.py" target="_blank" rel="noopener noreferrer">spectral_schrodinger.py</a></td><td class="lab-desc">physics-sciml-lab (W4)</td><td class="lab-res">Heisenberg 0.500000000020; tunnel 0.00979 vs 0.00977; double-slit vis 0.9641</td></tr>
               <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/avellaneda_stoikov.py" target="_blank" rel="noopener noreferrer">avellaneda_stoikov.py</a></td><td class="lab-desc">quant-finance-lab</td><td class="lab-res">γ=0.10 Sharpe 9.10 vs 4.77 fixed (6.41 vs 1.90 w/ jumps)*</td></tr>
               <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/hawkes_lob.py" target="_blank" rel="noopener noreferrer">hawkes_lob.py</a></td><td class="lab-desc">quant-finance-lab</td><td class="lab-res">Hawkes MLE ratio 0.600 exact; OOS LOB AUC 0.678 → 0.557*</td></tr>
               <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/stochastic_vol.py" target="_blank" rel="noopener noreferrer">stochastic_vol.py</a></td><td class="lab-desc">quant-finance-lab</td><td class="lab-res">Parity 0.0; IV err 2.776e-16; Heston QE skew +11.59%; GARCH best*</td></tr>
               <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/portfolio_cpcv.py" target="_blank" rel="noopener noreferrer">portfolio_cpcv.py</a></td><td class="lab-desc">quant-finance-lab</td><td class="lab-res">CPCV 0 leakage vs 80 naive; HRP 1.00 vs 1/N 0.68; RW PBO 0.486*</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/cointegration_pairs.py" target="_blank" rel="noopener noreferrer">cointegration_pairs.py</a></td><td class="lab-desc">quant-finance-lab (W4)</td><td class="lab-res">Kalman RMSE 0.0930 vs OLS 0.4357; 20-seed SR +1.37 vs +0.76 (RW -0.02)*</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/deep_hedging.py" target="_blank" rel="noopener noreferrer">deep_hedging.py</a></td><td class="lab-desc">quant-finance-lab (W4)</td><td class="lab-res">CVaR-95 wins 8/8; Heston c=0.01 dCVaR -1.707, turn 0.53× (GBM c=0 dEnt +0.017)*</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/factor_risk_hmm.py" target="_blank" rel="noopener noreferrer">factor_risk_hmm.py</a></td><td class="lab-desc">quant-finance-lab (W4)</td><td class="lab-res">HMM Viterbi 86.33%, trans MAE 0.0043, BIC K=3 vs K=1; Euler res 0.00e+00*</td></tr>
+              <tr><td><a href="https://github.com/drmysore/quant-finance-lab/blob/main/src/quant_finance_lab/optimal_execution.py" target="_blank" rel="noopener noreferrer">optimal_execution.py</a></td><td class="lab-desc">quant-finance-lab (W4)</td><td class="lab-res">AC vs MC max |z|=0.37, Std err 0.46%; linear util $1,575,084 vs TWAP $2,068,033*</td></tr>
+              <tr><td><a href="https://github.com/drmysore/bio-neuro-frontier-lab/blob/main/src/bio_neuro_lab/se3_equivariant.py" target="_blank" rel="noopener noreferrer">se3_equivariant.py</a></td><td class="lab-desc">bio-neuro-frontier-lab (W4)</td><td class="lab-res">SO(3)+T(3) force err 1.41e-18; net F 2.07e-19; 3,793.4× OOD MAE*</td></tr>
+              <tr><td><a href="https://github.com/drmysore/bio-neuro-frontier-lab/blob/main/src/bio_neuro_lab/spiking_hh.py" target="_blank" rel="noopener noreferrer">spiking_hh.py</a></td><td class="lab-desc">bio-neuro-frontier-lab (W4)</td><td class="lab-res">HH rest -64.996 mV, thr 6.915 uA/cm²; XOR 100.0% (0.041 SynOps/MAC)*</td></tr>
             </tbody>
           </table>
         </div>
         <p class="bench-note">
-          All runs execute on CPU (<code>PyTorch 2.16.0+cpu</code>, <code>NumPy 2.5.5</code>, 1 thread). Asterisk (*) marks analytical energy/link models or <strong>synthetic financial simulations — research only, not hardware measurements, stock-market guarantees, or financial advice</strong>.
+          All runs execute on CPU (<code>PyTorch 2.16.0+cpu</code>, <code>NumPy 2.5.5</code>, 1 thread). Asterisk (*) marks analytical energy/link/SynOps models or <strong>synthetic biology/financial simulations — research only, not hardware measurements, wet-lab/DFT results, stock-market guarantees, or financial advice</strong>.
         </p>
       </div>
     </section>
