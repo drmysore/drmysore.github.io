@@ -1,4 +1,56 @@
 const BENCHMARKS = {
+  silicon_tooling: {
+    note: "Verified deterministic CPU runs and GitHub Actions CI across all three repositories. Differential RTL equivalence uses Rust reference/behavioral models paired with synthesizable SystemVerilog + SVA properties (zero external crates; no fabricated Haskell claims).",
+    render() {
+      const bars = [
+        { label: "CAS Remote Action Cache", val: "180.5× (25.54 → 0.142 ms)", pct: 100, secondary: false },
+        { label: "Hallucinated Claims Blocked", val: "5 / 5 (100%)", pct: 100, secondary: false },
+        { label: "Hostile Paths / Egress Blocked", val: "4 / 4 (100%)", pct: 100, secondary: false },
+        { label: "Clean 14-bit MXFP4 Cosim", val: "50,006 / 50,006 (0 err)", pct: 100, secondary: false },
+        { label: "Buggy 13-bit Wrap Caught", val: "3 / 3 mutations caught", pct: 85, secondary: true },
+      ];
+      return `
+        <div class="bench-bars">
+          ${bars
+            .map(
+              (b) => `
+            <div class="bench-row">
+              <div>${b.label}</div>
+              <div class="bar-track"><div class="bar-fill ${b.secondary ? "secondary" : ""}" style="width:${b.pct}%"></div></div>
+              <div class="bench-val">${b.val}</div>
+            </div>`
+            )
+            .join("")}
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Repository</th><th>Stack</th><th>Verified Outcome</th><th>CI</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><a href="https://github.com/drmysore/silicon-agent-harness" target="_blank" rel="noopener noreferrer">silicon-agent-harness</a></td>
+                <td>Python · Bazel · Docker/bwrap</td>
+                <td class="good">4/4 hostile paths blocked · 4/4 grounded passed · 5/5 hallucinated/stale blocked · 180.5× CAS hit speedup</td>
+                <td class="good">PASS</td>
+              </tr>
+              <tr>
+                <td class="mono"><a href="https://github.com/drmysore/silicon-signoff-methodology" target="_blank" rel="noopener noreferrer">silicon-signoff-methodology</a></td>
+                <td>Rust · Python · Bazel</td>
+                <td class="good">7 findings parsed · expired/broad/invalid/unused waivers caught · noisy rule flagged REMOVE · AI PR gate PASS/BLOCK</td>
+                <td class="good">PASS</td>
+              </tr>
+              <tr>
+                <td class="mono"><a href="https://github.com/drmysore/rtl-rust-cosim-bench" target="_blank" rel="noopener noreferrer">rtl-rust-cosim-bench</a></td>
+                <td>Rust · SystemVerilog · SVA</td>
+                <td class="good">50,006 clean vectors (0 mismatches, max |acc_x4|=4,608) · caught 13-bit wrap (gold=1152 dut=-896)</td>
+                <td class="good">PASS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`;
+    },
+  },
   nvidia_stack: {
     note: "Measured local execution for TensorRT/ONNX JEPA (ONNX Runtime 1.32, PyTorch 2.16, 1 CPU thread) and TensorRT-LLM (PyTorch 2.16, 1 CPU thread); roofline-calibrated discrete-event simulation (R² = 0.9908) for NVIDIA Dynamo v1.8 multi-GPU clusters.",
     render() {
@@ -552,7 +604,7 @@ function initTheme() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
-  renderBench("nvidia_stack");
+  renderBench("silicon_tooling");
   renderModuleTables();
   renderRadar();
   initCostExplorer();

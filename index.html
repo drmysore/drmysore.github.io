@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Supreeth Mysore (drmysore) — GPU Performance, Inference Systems &amp; World Models</title>
-  <meta name="description" content="Personal engineering site of Dr. Supreeth Mysore (drmysore): GPU performance architecture, TensorRT, TensorRT-LLM, NVIDIA Dynamo disaggregated serving, and JEPA world-model research." />
+  <title>Supreeth Mysore (drmysore) — AI Tooling, Silicon Methodology, GPU Performance &amp; Inference Systems</title>
+  <meta name="description" content="Personal engineering site of Dr. Supreeth Mysore (drmysore): AI agent sandboxing & verification harnesses, Rust/Python silicon signoff methodology, MXFP4 RTL co-simulation, TensorRT-LLM, NVIDIA Dynamo disaggregated serving, and JEPA world-model research." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -47,8 +47,8 @@
 
       <div class="facts-row" aria-label="Portfolio summary">
         <div class="fact">
-          <div class="fact-num">105</div>
-          <div class="fact-label">Public GitHub repositories (56 original, 49 tracked forks)</div>
+          <div class="fact-num">109</div>
+          <div class="fact-label">Public GitHub repositories (60 original, 49 tracked forks)</div>
         </div>
         <div class="fact">
           <div class="fact-num">172 / 172</div>
@@ -77,6 +77,7 @@
         </div>
         <div class="tabs" role="tablist" aria-label="Filter repositories">
           <button class="tab-btn active" data-filter="all" type="button">All</button>
+          <button class="tab-btn" data-filter="silicon" type="button">AI Tooling &amp; Silicon</button>
           <button class="tab-btn" data-filter="nvidia" type="button">Inference &amp; NVIDIA</button>
           <button class="tab-btn" data-filter="worldmodels" type="button">JEPA World Models</button>
           <button class="tab-btn" data-filter="science" type="button">Science &amp; Quant</button>
@@ -112,6 +113,59 @@
       </div>
 
       <div class="project-grid">
+        <!-- AI Tooling & Silicon Methodology -->
+        <article class="project-card" data-category="silicon">
+          <div class="card-meta">
+            <span>Python · Bazel · Docker/bwrap</span>
+            <span class="badge-ok">6/6 tests · CI</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/silicon-agent-harness" target="_blank" rel="noopener noreferrer">silicon-agent-harness</a></h3>
+          <p>
+            Coding-agent control plane for hardware/software co-design teams: HMAC-SHA256 scoped agent
+            identities, hash-chained audit ledger, ephemeral no-egress sandboxes, BM25 monorepo/RFC/Slack
+            knowledge base with staleness demotion, anti-hallucination claim verifier, and Bazel-style CAS cache.
+          </p>
+          <div class="metrics-line">4/4 hostile paths blocked · 5/5 hallucinated/stale claims blocked · 180.5× CAS speedup</div>
+          <div class="card-links">
+            <a href="https://github.com/drmysore/silicon-agent-harness/blob/main/benchmarks/RESULTS.md" target="_blank" rel="noopener noreferrer">Benchmarks</a>
+            <a href="https://github.com/drmysore/silicon-agent-harness" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="silicon">
+          <div class="card-meta">
+            <span>Rust · Python · Bazel · Signoff</span>
+            <span class="badge-ok">4/4 tests · CI</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/silicon-signoff-methodology" target="_blank" rel="noopener noreferrer">silicon-signoff-methodology</a></h3>
+          <p>
+            Zero-dependency Rust parser converting Lint, CDC, Formal/SVA, and Verilator logs into canonical
+            JSONL, paired with Python waiver governance (owner, ticket, expiry, scope), rule bug-yield vs.
+            CI-cost ROI evaluator (<code>KEEP</code>/<code>TUNE</code>/<code>REMOVE</code>), AI PR evidence gates, and HTML dashboards.
+          </p>
+          <div class="metrics-line">Expired/broad/invalid/unused waivers caught · Noisy rule flagged REMOVE · AI PR gate</div>
+          <div class="card-links">
+            <a href="https://github.com/drmysore/silicon-signoff-methodology" target="_blank" rel="noopener noreferrer">Source &amp; CI</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="silicon">
+          <div class="card-meta">
+            <span>Rust · SystemVerilog · SVA · MXFP4</span>
+            <span class="badge-ok">3/3 tests · CI</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/rtl-rust-cosim-bench" target="_blank" rel="noopener noreferrer">rtl-rust-cosim-bench</a></h3>
+          <p>
+            Bit-accurate Rust OCP MXFP4 (<code>E2M1</code> + <code>E8M0</code>) and FP8 (<code>E4M3FN</code> RNE)
+            reference models paired with a synthesizable 32-lane SystemVerilog dot-product PE, bindable SVA
+            formal assertions, and deterministic differential fuzzing (honest Rust/SV scope — no fabricated Haskell).
+          </p>
+          <div class="metrics-line">50,006 clean vectors (0 err, max |acc_x4|=4,608) · caught 13-bit wrap (1152 vs -896)</div>
+          <div class="card-links">
+            <a href="https://github.com/drmysore/rtl-rust-cosim-bench" target="_blank" rel="noopener noreferrer">Source &amp; SVA</a>
+          </div>
+        </article>
+
         <!-- Inference & NVIDIA -->
         <article class="project-card" data-category="nvidia">
           <div class="card-meta">
@@ -407,7 +461,8 @@
           </p>
         </div>
         <div class="tabs" role="tablist" aria-label="Benchmark category">
-          <button class="tab-btn bench-btn active" data-bench="nvidia_stack" type="button">TensorRT &amp; Dynamo</button>
+          <button class="tab-btn bench-btn active" data-bench="silicon_tooling" type="button">AI Tooling &amp; Silicon</button>
+          <button class="tab-btn bench-btn" data-bench="nvidia_stack" type="button">TensorRT &amp; Dynamo</button>
           <button class="tab-btn bench-btn" data-bench="world_models" type="button">AMI World Models</button>
           <button class="tab-btn bench-btn" data-bench="gateway" type="button">Go P/D Gateway</button>
           <button class="tab-btn bench-btn" data-bench="engine" type="button">Engine Internals</button>
@@ -555,7 +610,7 @@
         <div>
           <h2>Open Source, Tracked Forks &amp; Contact</h2>
           <p class="section-sub">
-            Open to Staff / Principal / MTS roles in AI Inference Infrastructure, GPU Performance, or World-Model Systems (New York City or Remote US).
+            Open to Staff / Principal / MTS roles in AI Tooling Infrastructure, Silicon Methodology, Hardware/Software Co-Design, AI Inference Infrastructure, GPU Performance, or World-Model Systems (New York City or Remote US).
           </p>
         </div>
       </div>
