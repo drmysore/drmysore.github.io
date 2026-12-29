@@ -46,6 +46,12 @@ const BENCHMARKS = {
                 <td class="good">50,006 clean vectors (0 mismatches, max |acc_x4|=4,608) · caught 13-bit wrap (gold=1152 dut=-896)</td>
                 <td class="good">PASS</td>
               </tr>
+              <tr>
+                <td class="mono"><a href="https://github.com/drmysore/hdl-diagnostics-lsp" target="_blank" rel="noopener noreferrer">hdl-diagnostics-lsp</a></td>
+                <td>Rust · LSP · SARIF v2.1.0</td>
+                <td class="good">6 SV/waiver rules (SV001–SV006) · live stdio JSON-RPC LSP handshake · rustc-style spans &amp; SARIF v2.1.0</td>
+                <td class="good">CI</td>
+              </tr>
             </tbody>
           </table>
         </div>`;
