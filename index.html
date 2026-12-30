@@ -47,8 +47,8 @@
 
       <div class="facts-row" aria-label="Portfolio summary">
         <div class="fact">
-          <div class="fact-num">110</div>
-          <div class="fact-label">Public GitHub repositories (61 original, 49 tracked forks)</div>
+          <div class="fact-num">111</div>
+          <div class="fact-label">Public GitHub repositories (62 original, 49 tracked forks)</div>
         </div>
         <div class="fact">
           <div class="fact-num">172 / 172</div>
@@ -113,6 +113,25 @@
       </div>
 
       <div class="project-grid">
+        <!-- Cross-Domain Co-Design Suite -->
+        <article class="project-card" data-category="silicon nvidia worldmodels science">
+          <div class="card-meta">
+            <span>Rust · SV/SVA · Go 1.24 · Python 3.12</span>
+            <span class="badge-ok">21/21 tests · Zero deps</span>
+          </div>
+          <h3><a href="https://github.com/drmysore/frontier-codesign-lab" target="_blank" rel="noopener noreferrer">frontier-codesign-lab</a></h3>
+          <p>
+            Unified zero-dependency co-design lab across all four tracks: Rust MXFP4/NVFP4/WHT + 32-lane PE
+            fuzzing, SV/SVA linter + SARIF v2.1.0 + SHA-256/HMAC agent ledger, live Go KV-aware P/D router
+            &amp; DFlash speculative verifier, <code>SIGReg</code>/CBF JEPA safety, and SciML/Quantum/Photonics/Bio-Neuro/Quant audits.
+          </p>
+          <div class="metrics-line">65,536 cosim vecs · 16,330 req/s (79.2% hit) · 0.0% CBF violation · 67,828× Verlet · 11.67× ZNE</div>
+          <div class="card-links">
+            <a href="https://github.com/drmysore/frontier-codesign-lab/blob/main/benchmarks/results.json" target="_blank" rel="noopener noreferrer">Results JSON</a>
+            <a href="https://github.com/drmysore/frontier-codesign-lab" target="_blank" rel="noopener noreferrer">Source &amp; CI</a>
+          </div>
+        </article>
+
         <!-- AI Tooling & Silicon Methodology -->
         <article class="project-card" data-category="silicon">
           <div class="card-meta">
@@ -478,7 +497,8 @@
           </p>
         </div>
         <div class="tabs" role="tablist" aria-label="Benchmark category">
-          <button class="tab-btn bench-btn active" data-bench="silicon_tooling" type="button">AI Tooling &amp; Silicon</button>
+          <button class="tab-btn bench-btn active" data-bench="frontier_codesign" type="button">Frontier Co-Design</button>
+          <button class="tab-btn bench-btn" data-bench="silicon_tooling" type="button">AI Tooling &amp; Silicon</button>
           <button class="tab-btn bench-btn" data-bench="nvidia_stack" type="button">TensorRT &amp; Dynamo</button>
           <button class="tab-btn bench-btn" data-bench="world_models" type="button">AMI World Models</button>
           <button class="tab-btn bench-btn" data-bench="gateway" type="button">Go P/D Gateway</button>

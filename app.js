@@ -1,4 +1,64 @@
 const BENCHMARKS = {
+  frontier_codesign: {
+    note: "Measured locally via scripts/run_all.py on CPU (Rust 1.100, Go 1.24, Python 3.12 stdlib; zero external crates, Go modules, or Python packages). Disaggregated NVLink/PCIe4 crossover is explicitly marked analytical in benchmarks/results.json.",
+    render() {
+      const bars = [
+        { label: "NVFP4 Outlier SQNR", val: "20.82 dB (+6.92 vs MXFP4)", pct: 100, secondary: false },
+        { label: "WHT+MXFP4 Outlier SQNR", val: "19.72 dB (+5.82 vs MXFP4)", pct: 95, secondary: false },
+        { label: "Naive MXFP4 Outlier SQNR", val: "13.90 dB", pct: 67, secondary: true },
+        { label: "Go KV-Aware Prefix Hit", val: "79.2% (16,330 req/s)", pct: 79, secondary: false },
+        { label: "Go Round-Robin Prefix Hit", val: "19.2% (11,069 req/s)", pct: 19, secondary: true },
+        { label: "CBF Shield Hazard Avoided", val: "100.0% (vs 0.0% unshielded)", pct: 100, secondary: false },
+      ];
+      return `
+        <div class="bench-bars">
+          ${bars
+            .map(
+              (b) => `
+            <div class="bench-row">
+              <div>${b.label}</div>
+              <div class="bar-track"><div class="bar-fill ${b.secondary ? "secondary" : ""}" style="width:${b.pct}%"></div></div>
+              <div class="bench-val">${b.val}</div>
+            </div>`
+            )
+            .join("")}
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Pillar</th><th>Measured Result</th><th>Honest Failure Mode / Boundary</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">Rust + SV/SVA (11 tests)</td>
+                <td class="good">65,536 vectors, 0 14-bit err · NVFP4 20.817 dB · SARIF v2.1.0 + HMAC ledger</td>
+                <td>13-bit signed acc wraps 6× (4608 → -3584); MXFP4 drops to 13.895 dB on ±18 outliers</td>
+              </tr>
+              <tr>
+                <td class="mono">Go 1.24 Serving (4 race tests)</td>
+                <td class="good">16,330.4 req/s (+47.5%) · 79.2% hit · SpecDec TV 0.0019 (DFlash 6.03×)</td>
+                <td>Analytical PCIe Gen4 (32 GB/s) loses at 256/2K/8K tok vs NVLink 900 GB/s winning all 3</td>
+              </tr>
+              <tr>
+                <td class="mono">JEPA Safety (Python stdlib)</td>
+                <td class="good">SIGReg e-rank 2.77 → 3.43 · additive CF R² 1.000 · CBF violations 100% → 0%</td>
+                <td>Multiplicative disturbance breaks residual reuse (delta R² 0.800 → 0.605)</td>
+              </tr>
+              <tr>
+                <td class="mono">SciML / Quantum / Photonics</td>
+                <td class="good">Verlet 67,828× drift cut · Grover 0.9453 · ZNE 11.67× · MZI ideal err 0.0</td>
+                <td>Euler drifts 9.54; QEC p=0.65 hurts (d3→d7: 0.724→0.795); MZI noise drops fidelity to 0.839</td>
+              </tr>
+              <tr>
+                <td class="mono">Bio-Neuro / Quant (synthetic)</td>
+                <td class="good">LIF 91.78% sparse · E(3) err 4.44e-16 · AS inv RMS 7.75 → 5.83</td>
+                <td>Naive MLP breaks SO(3) (0.504 err); leaked random CV inflates Sharpe +14.56 vs -1.01 purged</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`;
+    },
+  },
   silicon_tooling: {
     note: "Verified deterministic CPU runs and GitHub Actions CI across all three repositories. Differential RTL equivalence uses Rust reference/behavioral models paired with synthesizable SystemVerilog + SVA properties (zero external crates; no fabricated Haskell claims).",
     render() {
@@ -610,7 +670,7 @@ function initTheme() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
-  renderBench("silicon_tooling");
+  renderBench("frontier_codesign");
   renderModuleTables();
   renderRadar();
   initCostExplorer();
@@ -629,7 +689,8 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.classList.add("active");
       const filter = btn.dataset.filter;
       document.querySelectorAll(".project-card").forEach((card) => {
-        card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
+        const cats = (card.dataset.category || "").split(/\s+/);
+        card.classList.toggle("hidden", filter !== "all" && !cats.includes(filter));
       });
     });
   });
