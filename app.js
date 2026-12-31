@@ -30,9 +30,14 @@ const BENCHMARKS = {
             </thead>
             <tbody>
               <tr>
-                <td class="mono">Rust + SV/SVA (11 tests)</td>
-                <td class="good">65,536 vectors, 0 14-bit err · NVFP4 20.817 dB · SARIF v2.1.0 + HMAC ledger</td>
-                <td>13-bit signed acc wraps 6× (4608 → -3584); MXFP4 drops to 13.895 dB on ±18 outliers</td>
+                <td class="mono">Rust + SV/SVA (13 tests)</td>
+                <td class="good">65,536 vectors, 0 14-bit err · NVFP4 20.817 dB · HEFT 2.00× (801 vs 1,605 µs)</td>
+                <td>13-bit wraps 6×; high-CCR PCIe3/Eth HEFT (2,202 µs) trails 1-GPU due to greedy root placement</td>
+              </tr>
+              <tr>
+                <td class="mono">Hetero Compute (Python, sim)</td>
+                <td class="good">MoE Zipf 2.27× (2.42 vs 5.49 ms/tok) · B200+MI300X -19.4% @ 75 ms SLA · 18-paper/repo radar</td>
+                <td>Uniform routing drops HBM hit 69.3% → 19.8%; 120 ms SLA ties MI300X; 25G Eth fails (105 ms xfer)</td>
               </tr>
               <tr>
                 <td class="mono">Go 1.24 Serving (4 race tests)</td>
